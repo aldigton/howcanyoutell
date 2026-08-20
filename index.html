@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>1 John — How can you tell?</title>
+<meta name="description" content="A short letter in the New Testament takes claims about knowing God one at a time and checks them. Read it in five minutes, or walk through the whole letter.">
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312305f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23f5f3ee' text-anchor='middle'%3E1%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   1 John — How can you tell?
+   One page, two ways through: a five-minute read, and a
+   screen-by-screen walk through the whole letter.
+   Single file. No build step, no dependencies.
+   ============================================================ */
+
+/* ---------- tokens ---------- */
+:root{
+  --bg:#f5f3ee; --surface:#fff; --surface-2:#faf9f6;
+  --ink:#1b202b; --muted:#5f6878; --line:#dcd7cc; --line-2:#bdb6a7;
+  --navy:#12305f; --navy-soft:#e8eef8;
+  --green:#14653f; --green-soft:#e4f2ea;
+  --red:#9c2118;   --red-soft:#fbe9e7;
+  --teal:#0f5b64;  --teal-soft:#e2f0f1;
+  --purple:#472a80;--purple-soft:#eee9f9;
+  --amber:#8a5d00; --amber-soft:#fbf2dd;
+  --focus:#0b63d6; --on-accent:#fff;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:10px;
+  --tap:44px;                       /* minimum comfortable touch target */
+  --gutter:22px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+/* Dark values live in one place. They apply when the reader has chosen
+   dark, or when the device prefers dark and the reader has not chosen light. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12151b; --surface:#1a1f27; --surface-2:#20262e;
+    --ink:#eae8e2; --muted:#a5adb9; --line:#333a45; --line-2:#4b5360;
+    --navy:#a9c5ee; --navy-soft:#1b2740;
+    --green:#80d1a6; --green-soft:#16281f;
+    --red:#f19c94;   --red-soft:#2c1917;
+    --teal:#80ccd4;  --teal-soft:#132628;
+    --purple:#c3aef0;--purple-soft:#221a34;
+    --amber:#e0b45e; --amber-soft:#2e2617;
+    --focus:#7fb0ff; --on-accent:#101520;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1f27; --surface-2:#20262e;
+  --ink:#eae8e2; --muted:#a5adb9; --line:#333a45; --line-2:#4b5360;
+  --navy:#a9c5ee; --navy-soft:#1b2740;
+  --green:#80d1a6; --green-soft:#16281f;
+  --red:#f19c94;   --red-soft:#2c1917;
+  --teal:#80ccd4;  --teal-soft:#132628;
+  --purple:#c3aef0;--purple-soft:#221a34;
+  --amber:#e0b45e; --amber-soft:#2e2617;
+  --focus:#7fb0ff; --on-accent:#101520;
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%}
+/* No overflow-x on the root: it would quietly break the sticky header and the
+   pinned nav on phones. Long words are wrapped instead, below. */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:18px;line-height:1.65;
+  -webkit-tap-highlight-color:rgba(0,0,0,.06);
+  overflow-wrap:break-word;
+  /* column layout so the walkthrough's nav rests at the foot of a short
+     screen instead of floating halfway up it */
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+@media (max-width:640px){ body{font-size:17px} }
+h1,h2,h3{font-family:var(--serif);line-height:1.25;margin:0 0 .55em;font-weight:600}
+h1{font-size:1.8rem} h2{font-size:1.3rem} h3{font-size:1.1rem}
+p{margin:0 0 1em}
+a{color:var(--navy)}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:5px}
+/* Headings are focused when a view opens, so a screen reader announces the new
+   screen. That is not a place a sighted reader needs a ring drawn. */
+h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--surface);padding:10px 14px;z-index:99;border-radius:8px}
+
+/* ---------- shell ---------- */
+.wrap{max-width:960px;margin:0 auto;padding:0 var(--gutter)}
+#view-short .wrap,#view-home .wrap{max-width:720px}
+header#chrome{position:sticky;top:0;background:var(--bg);z-index:20;padding:12px 0 0}
+.hrow{display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--muted);letter-spacing:.04em;min-height:var(--tap)}
+.hrow .count{font-weight:700;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.hrow #part{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.7rem;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:620px){ .hrow #part{display:none} }
+.hrow .long{display:inline} .hrow .short{display:none}
+@media (max-width:480px){
+  .hrow{gap:6px}
+  .hrow .long{display:none} .hrow .short{display:inline}
+  .btn.link{padding:8px 2px}
+}
+.hrow .sp{margin-left:auto}
+.bar{height:3px;background:var(--line);margin-top:9px;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy);border-radius:99px;transition:width .3s ease}
+main{padding:26px 0 40px;flex:1 0 auto}
+.view[hidden]{display:none}
+
+/* ---------- buttons ---------- */
+.btn{font:inherit;font-size:.92rem;font-weight:600;background:var(--surface);color:var(--ink);
+  border:1px solid var(--line-2);border-radius:8px;padding:10px 16px;cursor:pointer;
+  min-height:var(--tap);touch-action:manipulation}
+.btn:hover:not(:disabled){background:var(--surface-2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:var(--navy);color:var(--bg);border-color:var(--navy);padding:12px 22px}
+.btn.primary:hover:not(:disabled){filter:brightness(1.14)}
+.btn.link{border-color:transparent;background:none;color:var(--muted);text-decoration:underline;
+  padding:8px 6px;font-weight:500;font-size:.84rem;min-height:0}
+.btn.link:hover{color:var(--ink);background:none}
+.btn.icon{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;
+  font-size:.82rem;font-weight:600;color:var(--muted)}
+.btn.icon:hover{color:var(--ink)}
+.btn.icon svg{width:16px;height:16px;flex:0 0 auto}
+@media (max-width:430px){ .btn.icon .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)} }
+
+/* ============================================================
+   HOME — the two ways in
+   ============================================================ */
+#view-home .hero{padding:22px 0 6px}
+#view-home .eyebrow{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+  font-weight:800;color:var(--amber);margin-bottom:12px}
+#view-home h1{font-size:2.3rem;font-family:var(--serif);line-height:1.2}
+@media (max-width:540px){ #view-home h1{font-size:1.85rem} }
+#view-home .sub{color:var(--muted);font-size:1.05rem;margin-top:12px}
+.ways{display:grid;gap:14px;margin:30px 0 0}
+@media (min-width:700px){ .ways{grid-template-columns:1fr 1fr;align-items:stretch} }
+.way{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;
+  font:inherit;text-align:left;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line-2);border-radius:var(--r);padding:22px 22px;cursor:pointer;
+  min-height:var(--tap);touch-action:manipulation;transition:border-color .15s ease,transform .15s ease}
+.way:hover{border-color:var(--navy)}
+.way:active{transform:scale(.995)}
+.way .tag{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  color:var(--on-accent);background:var(--navy);border-radius:4px;padding:4px 9px}
+.way.b .tag{background:var(--amber)}
+.way .t{font-family:var(--serif);font-size:1.35rem;line-height:1.25}
+.way .d{font-size:.94rem;color:var(--muted);line-height:1.5}
+.way .go{margin-top:auto;padding-top:10px;font-size:.85rem;font-weight:700;color:var(--navy)}
+.resume{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;
+  border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r);padding:14px 18px;
+  font-size:.92rem;color:var(--muted)}
+.resume[hidden]{display:none}
+.resume b{color:var(--ink)}
+.resume .sp{margin-left:auto}
+#view-home .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:.82rem;color:var(--muted)}
+#view-home .foot p{margin-bottom:.5em}
+
+/* ============================================================
+   SHARED CONTENT PIECES  (used by both ways through)
+   ============================================================ */
+.lead{font-size:1.12rem}
+.verse{font-family:var(--serif);font-size:1.2rem;line-height:1.5;border-left:3px solid var(--navy);
+  padding:2px 0 2px 18px;margin:0 0 14px}
+.verse .ref{display:block;font-family:var(--sans);font-size:.76rem;color:var(--muted);
+  margin-top:8px;letter-spacing:.03em}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:var(--r);padding:20px 24px;margin:0 0 22px;box-shadow:0 1px 3px rgba(20,24,35,.05)}
+.claim .k{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  color:var(--navy);margin-bottom:7px}
+.claim .big{font-family:var(--serif);font-size:1.5rem;line-height:1.3}
+.claim .ref{font-size:.76rem;color:var(--muted);margin-top:9px}
+.claim.conf{border-left-color:var(--amber)}
+.claim.conf .k{color:var(--amber)}
+.gloss{font-size:.92rem;color:var(--muted);margin:-4px 0 16px}
+.callout{border-radius:var(--r);padding:16px 20px;margin:0 0 22px;background:var(--teal-soft);
+  border:1px solid var(--teal);font-size:.98rem}
+.callout .k{display:block;font-weight:700;margin-bottom:4px;color:var(--teal)}
+.callout.quiet{background:var(--surface-2);border-color:var(--line)}
+.callout.quiet .k{color:var(--muted)}
+.subhead{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;
+  color:var(--muted);margin:0 0 10px}
+
+/* two panels, side by side — shared by both ways */
+.pair{display:grid;gap:14px;margin-bottom:6px}
+@media(min-width:700px){ .pair{grid-template-columns:1fr 1fr;align-items:start} }
+.panel{border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.panel > button{width:100%;font:inherit;text-align:left;background:none;border:0;color:var(--ink);
+  padding:16px 18px;cursor:pointer;display:block;min-height:var(--tap);touch-action:manipulation}
+.panel > button:hover{background:var(--surface-2)}
+.panel .ttl{font-family:var(--serif);font-size:1.1rem;display:block}
+.panel .cue{font-size:.74rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;
+  font-weight:700;display:block;margin-top:6px}
+.panel .inner,.panel .in{padding:0 18px 18px}
+.panel .inner[hidden],.panel .in[hidden]{display:none}
+.panel .inner p:last-child,.panel .in p:last-child{margin-bottom:0}
+.panel.a{border-color:var(--red)} .panel.a .cue{color:var(--red)}
+.panel.b{border-color:var(--green)} .panel.b .cue{color:var(--green)}
+
+/* ============================================================
+   THE FIVE-MINUTE READ
+   ============================================================ */
+#view-short .hero{padding:16px 0 8px}
+#view-short .hero .eyebrow{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+  font-weight:800;color:var(--amber);margin-bottom:12px}
+#view-short .hero h1{font-size:2.3rem;line-height:1.22}
+#view-short .hero .sub{color:var(--muted);font-size:1.05rem;margin-top:12px}
+@media (max-width:540px){ #view-short .hero h1{font-size:1.8rem} }
+#view-short section{padding:40px 0;border-top:1px solid var(--line)}
+#view-short section:first-of-type{border-top:0}
+#view-short .num{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+#view-short .num b{font-size:.75rem;letter-spacing:.14em;font-weight:800;color:var(--navy);
+  background:var(--navy-soft);border-radius:4px;padding:4px 9px}
+#view-short .num h2{font-size:1.5rem;margin:0}
+@media (max-width:540px){ #view-short .num h2{font-size:1.28rem} }
+#view-short .says{font-family:var(--serif);font-size:1.24rem;line-height:1.45;color:var(--muted);
+  margin:0 0 1.05em;padding-left:20px;border-left:2px solid var(--line-2)}
+#view-short .verse{font-size:1.18rem}
+#view-short .facts{list-style:none;margin:0 0 18px;padding:0}
+#view-short .facts li{font-family:var(--serif);font-size:1.2rem;line-height:1.4;
+  padding:14px 0 14px 22px;border-bottom:1px solid var(--line);position:relative}
+#view-short .facts li:last-child{border-bottom:0}
+#view-short .facts li::before{content:"";position:absolute;left:0;top:22px;width:8px;height:8px;
+  border-radius:50%;background:var(--amber)}
+#view-short .facts li span{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted);
+  margin-top:5px;font-weight:600}
+#view-short .facts li em{font-family:var(--sans);font-style:normal;font-size:.95rem;
+  color:var(--muted);display:block;margin-top:4px}
+#view-short .claim{margin-bottom:18px}
+#view-short .claim .big{font-size:1.45rem}
+#view-short .reveal[hidden]{display:none}
+#view-short .three{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+#view-short .card{border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);overflow:hidden}
+#view-short .card>button{width:100%;font:inherit;text-align:left;background:none;border:0;color:var(--ink);
+  padding:16px 20px;cursor:pointer;display:flex;align-items:baseline;gap:12px;
+  min-height:var(--tap);touch-action:manipulation}
+#view-short .card>button:hover{background:var(--surface-2)}
+#view-short .card .n{flex:0 0 auto;font-size:.72rem;font-weight:800;color:var(--on-accent);
+  background:var(--navy);border-radius:4px;padding:3px 8px}
+#view-short .card .t{font-family:var(--serif);font-size:1.18rem;line-height:1.3}
+#view-short .card .plus{margin-left:auto;color:var(--muted);font-weight:700;font-size:1.15rem;line-height:1}
+#view-short .card .in{padding:0 20px 18px 20px}
+#view-short .card .in .q{font-family:var(--serif);font-size:1.08rem;margin-bottom:8px}
+#view-short .card .in .r{font-size:.8rem;color:var(--muted);font-weight:600}
+#view-short .pair{margin-bottom:20px}
+#view-short .note{border-left:3px solid var(--line-2);background:var(--surface-2);
+  border-radius:0 var(--r) var(--r) 0;padding:15px 20px;margin:0 0 18px;font-size:.96rem;color:var(--muted)}
+#view-short .note b{color:var(--ink)}
+#view-short .key{border:1px solid var(--amber);background:var(--amber-soft);border-radius:var(--r);
+  padding:18px 22px;margin:0 0 6px}
+#view-short .key .k{display:block;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  font-weight:800;color:var(--amber);margin-bottom:7px}
+#view-short .key p:last-child{margin-bottom:0}
+#view-short .calm{border:1px solid var(--teal);background:var(--teal-soft);border-radius:var(--r);
+  padding:18px 22px;margin:18px 0 0}
+#view-short .calm .k{display:block;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  font-weight:800;color:var(--teal);margin-bottom:7px}
+#view-short .calm p:last-child{margin-bottom:0}
+#view-short .last{text-align:center;padding:44px 0 10px}
+#view-short .last .verse{border:0;padding:0;font-size:1.4rem;line-height:1.45;margin-bottom:14px}
+#view-short .last .verse .ref{margin-top:12px}
+#view-short .last p{color:var(--muted)}
+#view-short footer{border-top:1px solid var(--line);margin-top:26px;padding:22px 0 10px;
+  font-size:.82rem;color:var(--muted)}
+#view-short footer p{margin-bottom:.5em}
+.crosslink{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+
+/* ============================================================
+   THE WALKTHROUGH
+   ============================================================ */
+.layout{display:grid;grid-template-columns:1fr;gap:0;min-width:0}
+.layout.railed{grid-template-columns:168px 1fr;gap:38px}
+@media (max-width:800px){ .layout.railed{grid-template-columns:1fr;gap:0} }
+.col{min-width:0;max-width:720px}
+
+/* the reasoning rail */
+.rail{position:sticky;top:104px;align-self:start;padding-top:4px;min-width:0}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li{position:relative;padding:0 0 22px 24px;font-size:.79rem;line-height:1.35;
+  color:var(--muted);font-weight:600}
+.rail li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--line-2)}
+.rail li::after{content:"";position:absolute;left:5px;top:16px;bottom:0;width:2px;background:var(--line)}
+.rail li:last-child{padding-bottom:0}
+.rail li:last-child::after{display:none}
+.rail li[data-on="1"]{color:var(--ink)}
+.rail li[data-on="1"]::before{background:var(--navy);border-color:var(--navy)}
+.rail li[data-now="1"]{color:var(--navy);font-weight:800}
+.rail li[data-now="1"]::before{box-shadow:0 0 0 4px var(--navy-soft)}
+@media (max-width:800px){
+  .rail{position:relative;top:auto;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  /* the strip scrolls sideways; a soft edge says so */
+  .rail::after{content:"";position:absolute;right:0;top:0;bottom:15px;width:32px;
+    background:linear-gradient(to right,transparent,var(--bg));pointer-events:none}
+  .rail ol{display:flex;gap:14px;overflow-x:auto;max-width:100%;
+    -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+    padding-bottom:2px;scrollbar-width:none}
+  .rail ol::-webkit-scrollbar{display:none}
+  .rail li{padding:0 0 0 16px;white-space:nowrap;font-size:.72rem;flex:0 0 auto;scroll-snap-align:start}
+  .rail li::after{display:none}
+  .rail li::before{top:4px;width:9px;height:9px}
+}
+.q{font-size:1.14rem;font-weight:600;margin:0 0 18px;font-family:var(--serif)}
+
+/* choose */
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+.opt{display:flex;gap:12px;text-align:left;width:100%;font:inherit;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);
+  padding:14px 16px;cursor:pointer;min-height:var(--tap);touch-action:manipulation}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt .m{flex:0 0 auto;width:10px;height:10px;border-radius:50%;border:1px solid var(--line-2);margin-top:9px}
+.opt[data-s="y"]{border-color:var(--green);background:var(--green-soft)}
+.opt[data-s="y"] .m{background:var(--green);border-color:var(--green)}
+.opt[data-s="n"]{border-color:var(--line-2);opacity:.72}
+.opt[data-s="n"] .m{background:var(--line-2)}
+.opt:disabled{cursor:default}
+.reply{margin-top:14px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--line);
+  background:var(--surface-2);font-size:.97rem}
+.reply[data-k="y"]{background:var(--green-soft);border-color:var(--green)}
+.reply:empty{display:none}
+.hintline{font-size:.9rem;color:var(--muted);margin:14px 0 0}
+
+/* reveal */
+.stepitem{border-left:2px solid var(--line);padding:0 0 4px 20px;margin-bottom:20px;position:relative}
+.stepitem::before{content:"";position:absolute;left:-6px;top:10px;width:10px;height:10px;
+  border-radius:50%;background:var(--navy);border:2px solid var(--bg)}
+.stepitem .txt{font-family:var(--serif);font-size:1.16rem;line-height:1.45}
+.stepitem .ref{font-size:.76rem;color:var(--muted);margin-top:7px}
+.stepitem .say{font-size:.93rem;color:var(--muted);margin-top:9px}
+
+/* assemble */
+.chips{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+.chip{font:inherit;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);
+  border-radius:8px;padding:13px 14px;cursor:pointer;font-size:.96rem;
+  min-height:var(--tap);touch-action:manipulation}
+.chip:hover:not(:disabled){border-color:var(--navy)}
+.chip:disabled{opacity:.32;cursor:not-allowed}
+.chip[data-pick="1"]{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.rows{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+.row{border:1px dashed var(--line-2);border-radius:8px;padding:11px 12px;min-height:62px;
+  background:var(--surface-2);cursor:pointer;touch-action:manipulation}
+.row .lab{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;
+  font-weight:700;color:var(--muted);margin-bottom:5px}
+.row .filled{font-size:.96rem}
+.row[data-s="y"]{border-style:solid;border-color:var(--green);background:var(--green-soft)}
+.row[data-s="n"]{border-style:solid;border-color:var(--red);background:var(--red-soft)}
+
+/* declarative blocks */
+.decl{border-radius:var(--r);padding:20px 24px;margin-bottom:22px;border:1px solid}
+.decl.t{background:var(--teal-soft);border-color:var(--teal)}
+.decl.p{background:var(--purple-soft);border-color:var(--purple)}
+.decl .k{display:inline-block;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  font-weight:800;color:var(--on-accent);border-radius:3px;padding:4px 10px;margin-bottom:12px}
+.decl.t .k{background:var(--teal)} .decl.p .k{background:var(--purple)}
+.decl.hard{background:var(--surface-2);border-color:var(--line-2)}
+.decl.hard .k{background:var(--muted)}
+.decl.bridge{background:var(--amber-soft);border-color:var(--amber)}
+.decl.bridge .k{background:var(--amber)}
+.decl h2{margin-bottom:10px}
+.decl.t h2{color:var(--teal)} .decl.p h2{color:var(--purple)}
+.decl p:last-child{margin-bottom:0}
+.grid2{display:grid;gap:12px;margin:14px 0 0}
+@media(min-width:640px){ .grid2{grid-template-columns:1fr 1fr} }
+.cell{background:var(--surface);border-radius:8px;padding:14px 16px;font-family:var(--serif);
+  font-size:1.04rem;line-height:1.4}
+.cell span{display:block;font-family:var(--sans);font-size:.75rem;color:var(--muted);
+  font-weight:600;margin-top:6px}
+
+/* more detail */
+details.more{border-top:1px solid var(--line);margin-top:30px}
+details.more>summary{cursor:pointer;padding:14px 0 12px;font-size:.87rem;font-weight:600;
+  color:var(--muted);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+ "}
+details.more[open]>summary::before{content:"– "}
+details.more .in{font-size:.94rem;padding:0 0 4px}
+details.more .in p:last-child{margin-bottom:0}
+
+/* the walkthrough's own footer nav — pinned within reach on a phone */
+#foot-guide{padding:0;flex:0 0 auto}
+#foot-guide[hidden]{display:none}
+.nav{display:flex;gap:12px;align-items:center;margin-top:38px;padding:22px 0 calc(22px + var(--safe-b));
+  border-top:1px solid var(--line)}
+.nav .sp{margin-left:auto}
+@media (max-width:800px){
+  #foot-guide{position:sticky;bottom:0;background:var(--bg);z-index:15;
+    box-shadow:0 -8px 18px -14px rgba(0,0,0,.5)}
+  .nav{margin-top:0;padding:12px 0 calc(12px + var(--safe-b))}
+  .nav .btn{flex:1 1 auto;justify-content:center;text-align:center}
+  .nav .btn.primary{flex:1 1 60%}
+  main{padding-bottom:12px}
+}
+
+/* ---------- misc ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+@media (max-width:540px){
+  :root{--gutter:18px}
+  h1{font-size:1.5rem}
+  .verse{font-size:1.1rem;padding-left:14px}
+  .claim{padding:18px 18px}
+  .claim .big{font-size:1.28rem}
+  .decl{padding:18px 18px}
+  .callout{padding:15px 16px}
+}
+@media print{
+  header#chrome,#foot-guide,.way,.resume,.btn{display:none!important}
+  .view[hidden]{display:block!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="chrome">
+  <div class="wrap">
+    <div class="hrow">
+      <button class="btn link" id="home-btn" type="button" hidden aria-label="Back to both ways in">
+        &larr;&nbsp;<span class="long">Both ways in</span><span class="short">Ways in</span>
+      </button>
+      <span class="count" id="count" hidden>1 / 29</span>
+      <span id="part"></span>
+      <span class="sp"></span>
+      <button class="btn icon" id="theme" type="button">
+        <span id="theme-icon" aria-hidden="true"></span><span class="lbl" id="theme-label">Dark</span>
+      </button>
+      <button class="btn link" id="restart" type="button" hidden aria-label="Start the walkthrough again">
+        <span class="long">Start again</span><span class="short">Restart</span>
+      </button>
+    </div>
+    <div class="bar" id="barwrap" hidden><i id="bar" style="width:0"></i></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ========== HOME ========== -->
+  <section class="view" id="view-home" aria-label="Choose how to read this">
+    <div class="wrap">
+      <div class="hero">
+        <div class="eyebrow">1 John</div>
+        <h1 id="home-title" tabindex="-1">How can you tell?</h1>
+        <p class="sub">People make claims about their relationship with God. A short letter in the New Testament takes those claims one at a time and checks them against something you can actually look at.</p>
+      </div>
+
+      <div class="ways">
+        <button class="way a" type="button" data-go="short">
+          <span class="tag">Five minutes</span>
+          <span class="t">Read it straight through</span>
+          <span class="d">The whole argument in six steps, on one page. A few things open when you tap them. Nothing is asked of you.</span>
+          <span class="go">Start reading &rarr;</span>
+        </button>
+        <button class="way b" type="button" data-go="walk">
+          <span class="tag">Longer</span>
+          <span class="t">Walk through the letter</span>
+          <span class="d">Twenty-nine screens, chapter by chapter, with the reasoning laid out as you go. You answer as you follow along — it is not a test of you.</span>
+          <span class="go">Begin the walkthrough &rarr;</span>
+        </button>
+      </div>
+
+      <div class="resume" id="resume" hidden>
+        <span>You stopped at <b id="resume-at">screen 1</b> of the walkthrough.</span>
+        <span class="sp"></span>
+        <button class="btn" type="button" id="resume-btn">Pick it up</button>
+        <button class="btn link" type="button" id="clear-btn">Clear</button>
+      </div>
+
+      <div class="foot">
+        <p>Quotations follow the New King James Version. References are to 1 John.</p>
+        <p>One page, no tracking, nothing stored anywhere but your own browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== THE FIVE-MINUTE READ ========== -->
+  <section class="view" id="view-short" hidden aria-label="The five-minute read">
+    <div class="wrap">
+      <header class="hero">
+          <div class="eyebrow">1 John, in six steps</div>
+          <h1 id="short-title" tabindex="-1">How can you tell?</h1>
+          <p class="sub">About five minutes. Nothing here is a test of you.</p>
+        </header>
+
+        <!-- 1 -->
+        <section>
+          <div class="num"><b>1</b><h2>The question</h2></div>
+          <p>People make claims about their relationship with God.</p>
+          <p class="says">“I know God.”<br>“I belong to Him.”<br>“I am close to God.”</p>
+          <p>How can anyone tell whether a claim like that matches reality?</p>
+          <p>A short letter in the New Testament asks the same question. In 1 John, claims like these are taken one at a time and checked. But before John examines a single one, he states what is already true.</p>
+        </section>
+
+        <!-- 2 -->
+        <section>
+          <div class="num"><b>2</b><h2>What is true before anything is asked</h2></div>
+          <p>John states these plainly. He does not argue for them, and he never puts them to the test. Everything else is built on top of them.</p>
+          <ul class="facts">
+            <li>God is Light.<span>1 John 1:5</span></li>
+            <li>God is faithful and righteous.<span>1 John 1:9</span><em>Faithful: He can be relied on. Righteous: He always does what is right.</em></li>
+            <li>Jesus Christ is our Advocate.<span>1 John 2:1</span><em>An advocate speaks on behalf of another.</em></li>
+            <li>Jesus Christ is the atoning sacrifice for our sins — and not for ours only, but for the whole world.<span>1 John 2:2</span></li>
+            <li>God is love.<span>1 John 4:8, 4:16</span></li>
+          </ul>
+          <p class="note">The first four come in the opening chapters. The last arrives much later, in the second half of the letter. Those two — <b>God is light</b> and <b>God is love</b> — are the only two things John says God <em>is</em>.</p>
+        </section>
+
+        <!-- 3 -->
+        <section>
+          <div class="num"><b>3</b><h2>How he checks a claim</h2></div>
+          <p>John does not measure how sincerely a claim is meant, or how much the speaker knows. He checks it against something you can actually look at.</p>
+          <p>One worked example.</p>
+
+          <div class="claim"><div class="k">The claim</div><div class="big">“I know Him.”</div><div class="ref">1 John 2:3</div></div>
+
+          <p><button class="btn primary" id="r-btn" type="button" aria-expanded="false" aria-controls="r-body">What does John check it against?</button></p>
+
+          <div class="reveal" id="r-body" hidden>
+            <p class="verse">Does the person keep His commandments?<span class="ref">1 John 2:3</span></p>
+            <p>And then he says what follows, in both directions:</p>
+            <p class="verse">“He who says, ‘I know Him,’ and does not keep His commandments, is a liar, and the truth is not in him.”<span class="ref">1 John 2:4</span></p>
+            <p class="verse">“But whoever keeps His word, truly the love of God is perfected in him.”<span class="ref">1 John 2:5</span></p>
+            <p>One example is enough to show the move. The claim is invisible. What it is checked against is not.</p>
+          </div>
+        </section>
+
+        <!-- 4 -->
+        <section>
+          <div class="num"><b>4</b><h2>The three things he keeps returning to</h2></div>
+          <p>Across the whole letter the checks come back to the same three things. Open each one.</p>
+
+          <div class="three">
+            <div class="card">
+              <button type="button" aria-expanded="false"><span class="n">1</span><span class="t">What you believe about Jesus</span><span class="plus">+</span></button>
+              <div class="in" hidden>
+                <p class="q">Do you confess Him — the Son of God, come in the flesh?</p>
+                <p class="r">1 John 2:23 · 4:2 · 4:15</p>
+                <p style="margin-top:10px">Three times John makes this the question, and each time nobody is quoted. It is not a claim being weighed. It is what a person confesses, or denies.</p>
+              </div>
+            </div>
+            <div class="card">
+              <button type="button" aria-expanded="false"><span class="n">2</span><span class="t">How you live</span><span class="plus">+</span></button>
+              <div class="in" hidden>
+                <p class="q">Do you keep His commandments, and walk as He walked?</p>
+                <p class="r">1 John 1:6–7 · 2:3–6 · 3:10</p>
+                <p style="margin-top:10px">Not perfectly — John deals with failure in the next section. But as the direction a life is actually going.</p>
+              </div>
+            </div>
+            <div class="card">
+              <button type="button" aria-expanded="false"><span class="n">3</span><span class="t">How you treat people</span><span class="plus">+</span></button>
+              <div class="in" hidden>
+                <p class="q">Do you love the brother you can see?</p>
+                <p class="r">1 John 2:9–11 · 3:17 · 4:20</p>
+                <p style="margin-top:10px">John argues from the seen to the unseen: “he who does not love his brother whom he has seen, how can he love God whom he has not seen?”</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="key">
+            <span class="k">The key point</span>
+            <p>John separates these three just enough to check them one at a time, then ties them into a single knot. You cannot claim to hold one while abandoning the others.</p>
+          </div>
+          <p class="note">You can watch him do both. He holds them apart at <b>3:10</b> and <b>5:2</b>, listing them side by side. He binds them at <b>3:23</b>, where believing and loving are one commandment, and at <b>5:3</b>, where the love of God <em>is</em> keeping His commandments.</p>
+        </section>
+
+        <!-- 5 -->
+        <section>
+          <div class="num"><b>5</b><h2>Sin, and what is provided</h2></div>
+          <p>Because he checks claims against how people live, John has to deal with failure. He does it early, and without softening it.</p>
+          <p>Two responses to the same thing. They do not lead to the same place.</p>
+
+          <div class="pair">
+            <div class="panel a">
+              <button type="button" aria-expanded="false"><span class="ttl">Denying it</span><span class="cue">Open</span></button>
+              <div class="in" hidden>
+                <p class="verse">“If we say that we have no sin, we deceive ourselves, and the truth is not in us.”<span class="ref">1 John 1:8</span></p>
+                <p>Denying sin does not remove the sin. It removes the truth from the person.</p>
+              </div>
+            </div>
+            <div class="panel b">
+              <button type="button" aria-expanded="false"><span class="ttl">Admitting it</span><span class="cue">Open</span></button>
+              <div class="in" hidden>
+                <p class="verse">“If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.”<span class="ref">1 John 1:9</span></p>
+                <p>Those words — <em>faithful and just</em> — are the second of the statements in step 2. The forgiveness rests on who God is.</p>
+              </div>
+            </div>
+          </div>
+
+          <p>Then John stops testing altogether.</p>
+          <p class="verse">“My little children, these things I write to you, so that you may not sin. And if anyone sins, we have an Advocate with the Father, Jesus Christ the righteous.”<span class="ref">1 John 2:1</span></p>
+          <div class="calm">
+            <span class="k">Nothing is asked of you here</span>
+            <p>No claim is examined and no condition is set. Sin is real, and provision has already been made.</p>
+          </div>
+        </section>
+
+        <!-- 6 -->
+        <section>
+          <div class="num"><b>6</b><h2>Why he wrote</h2></div>
+          <p>After the claims, the evidence and the honesty about sin, John says plainly why he wrote the letter at all.</p>
+          <div class="last">
+            <p class="verse">“These things I have written to you who believe in the name of the Son of God, that you may know that you have eternal life.”<span class="ref">1 John 5:13</span></p>
+            <p>The tests were never meant to keep anyone guessing.<br>John wrote so that his readers would know.</p>
+          </div>
+        </section>
+
+        <footer>
+          <p>Quotations follow the New King James Version. References are to 1 John.</p>
+          <p>A longer version walks through the whole letter, chapter by chapter.</p>
+          <div class="crosslink">
+            <button class="btn primary" type="button" data-go="walk">Walk through the letter</button>
+            <button class="btn link" type="button" data-go="home">Both ways in</button>
+          </div>
+        </footer>
+    </div>
+  </section>
+
+  <!-- ========== THE WALKTHROUGH ========== -->
+  <section class="view" id="view-guide" hidden aria-label="The walkthrough">
+    <div class="wrap">
+      <div class="layout" id="layout">
+        <nav class="rail" id="rail" aria-label="Steps in this examination" hidden></nav>
+        <div class="col" id="stage"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="foot-guide" hidden><div class="wrap"><div class="col" id="foot"></div></div></footer>
+
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   CONTENT — the walkthrough
+   Blocks carrying a `stage` label build the reasoning rail for
+   that screen. The rail differs from claim to claim on purpose:
+   these examinations do not all work the same way.
+   ============================================================ */
+const SCREENS = [
+
+/* 1 ---------------------------------------------------------- */
+{ id:"open", part:"Part one · God is light", title:"How can you tell?",
+  blocks:[
+    {t:"text", html:`
+      <p class="lead">People make claims about their relationship with God.</p>
+      <p class="lead">“I know God.” “I belong to Him.” “I am close to God.”</p>
+      <p>How can anyone tell whether a claim like that matches reality?</p>
+      <p>A short letter in the New Testament asks the same question. It is called 1 John. In its first two chapters, John takes such claims one at a time and examines them.</p>
+      <p>You are going to follow that examination.</p>`},
+    {t:"text", html:`
+      <div class="callout quiet"><span class="k">One thing before you start</span>
+      This is not a test of you. Nothing here measures your beliefs, your life or your standing with God. You are following an argument to see how it works.</div>`}
+  ]},
+
+/* 2 ---------------------------------------------------------- */
+{ id:"first", part:"Part one · God is light", title:"Before we begin",
+  blocks:[
+    {t:"text", html:`<p>John states four things plainly before he examines anything. He does not argue for them. He builds on them.</p>`},
+    {t:"reveal", start:"Show the first", next:"Show the next",
+      items:[
+        {text:"God is Light.", ref:"1 John 1:5", say:"Everything said later about walking in light or darkness rests on this."},
+        {text:"God is faithful and righteous.", ref:"1 John 1:9", say:"Faithful: He can be relied on. Righteous: He always does what is right."},
+        {text:"Jesus Christ is our Advocate with the Father.", ref:"1 John 2:1", say:"An advocate is someone who speaks on behalf of another."},
+        {text:"Jesus Christ is the atoning sacrifice for our sins.", ref:"1 John 2:2", say:"A sacrifice that deals with sin — and not for us only, but for the whole world."}
+      ],
+      summary:`<p>John begins here. Everything that follows builds on these truths.</p>
+        <p>Hold on to them. Two of them come back later.</p>`},
+    {t:"more", html:`<p>John simply states these four. He does not argue for them anywhere in the letter, and he never puts them in question.</p>
+      <p>References: 1 John 1:5, 1:9, 2:1, 2:2.</p>`}
+  ]},
+
+/* 3 ---------------------------------------------------------- */
+{ id:"claim1", part:"Part one · God is light", title:"The first claim",
+  blocks:[
+    {t:"text", stage:"The claim", html:`
+      <div class="claim"><div class="k">The claim</div><div class="big">“We have fellowship with Him.”</div><div class="ref">1 John 1:6</div></div>
+      <p class="gloss">Fellowship means sharing life together. The claim is that a person shares life with God.</p>
+      <p>John neither accepts it nor rejects it. He connects it to something you can look at.</p>`},
+
+    {t:"choose", stage:"What to look at", q:"What do you think he looks at?",
+      options:[
+        {text:"How the person walks — in the light, or in darkness.", correct:true,
+         reply:"That is it. “If we walk in the light, as He is in the light…” (1 John 1:7). John tests the claim by the way the person lives."},
+        {text:"How much the person knows about God.", correct:false, reply:"John never measures this claim by knowledge. Try again."},
+        {text:"How strongly the person believes the claim.", correct:false, reply:"He does not test it by how sure the person feels. Try again."}
+      ]},
+
+    {t:"compare", stage:"What John says", intro:`<p>Two ways to walk. Open each one.</p>`,
+      panels:[
+        {title:"Walking in darkness", cue:"Open", tone:"a", html:`
+          <p class="verse">“If we say we have fellowship with Him and walk in the darkness, we lie and do not practice the truth.”<span class="ref">1 John 1:6</span></p>
+          <p>The words say one thing. The walk says another.</p>`},
+        {title:"Walking in the light", cue:"Open", tone:"b", html:`
+          <p class="verse">“But if we walk in the light, as He is in the light, we have fellowship with one another, and the blood of Jesus His Son cleanses us from all sin.”<span class="ref">1 John 1:7</span></p>
+          <p>Two things follow: shared life, and cleansing.</p>`}],
+      summary:`<p>John does not ask the person to say the claim more sincerely. He looks at how they live.</p>`},
+
+    {t:"choose", stage:"One more look", q:"Look at the second path again. What does the person still need?",
+      options:[
+        {text:"Cleansing from sin.", correct:true,
+         reply:"Yes — and that is worth stopping on. Even the person walking in the light is being cleansed from sin. So walking in the light does not mean having no sin. That raises the next question."},
+        {text:"Nothing. The claim has been proved.", correct:false,
+         reply:"Read the verse once more. Something is still being done for this person. Try again."},
+        {text:"More knowledge about God.", correct:false,
+         reply:"Knowledge is not mentioned here at all. Try again."}
+      ]},
+
+    {t:"more", html:`<p>The word translated “practice” carries the sense of doing something as a habit, not doing it once. John is describing the pattern of a life, not a single act.</p>
+      <p>Notice also that the light is described as somewhere God already is — “as He is in the light”. Walking in the light means walking where God is, not producing light of one’s own.</p>
+      <p>References: 1 John 1:6–7.</p>`}
+  ]},
+
+/* 4 ---------------------------------------------------------- */
+{ id:"claim2", part:"Part one · God is light", title:"The question of sin",
+  blocks:[
+    {t:"text", stage:"The claim", html:`
+      <p>You have just seen that someone walking in the light still needs cleansing. So sin is present even there. Some people answer that by denying they have any.</p>
+      <div class="claim"><div class="k">The claim</div><div class="big">“I have no sin.”</div><div class="ref">1 John 1:8</div></div>
+      <p>John’s question is what a person does when sin is present. He gives two answers, and they do not lead to the same place.</p>`},
+
+    {t:"compare", stage:"What to look at", intro:``,
+      panels:[
+        {title:"Denying it", cue:"Open", tone:"a", html:`
+          <p class="verse">“If we say we have no sin, we deceive ourselves, and the truth is not in us.”<span class="ref">1 John 1:8</span></p>
+          <p class="verse">“If we say we have not sinned, we make Him a liar, and His word is not in us.”<span class="ref">1 John 1:10</span></p>
+          <p>Denying sin does not remove the sin. It removes the truth from the person.</p>`},
+        {title:"Admitting it", cue:"Open", tone:"b", html:`
+          <p class="verse">“If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.”<span class="ref">1 John 1:9</span></p>
+          <p>To confess is to agree that it is sin, instead of covering it.</p>`}],
+      summary:``},
+
+    {t:"choose", stage:"What do you think?", q:"Having seen both, what is the difference between them?",
+      options:[
+        {text:"Denying sin leaves a person deceived. Admitting it is met with forgiveness and cleansing.", correct:true,
+         reply:"Yes. And notice the words in the second panel: “He is faithful and just.” Those are among the four things John says at the start. The forgiveness rests on who God is."},
+        {text:"Confessing sin is the payment that buys forgiveness.", correct:false,
+         reply:"John does not present confession as payment. He says God is faithful and just to forgive and cleanse. Try again."},
+        {text:"Denying sin makes it go away; confessing it only admits it.", correct:false,
+         reply:"That is the opposite of what John says. Denying it leaves the truth out of the person. Confessing it is met with cleansing. Try again."}
+      ]},
+
+    {t:"text", stage:"What John says", html:`
+      <div class="callout quiet"><span class="k">Keep this in mind</span>
+      Nothing here is keeping a record of you. John is comparing two responses, not measuring people.</div>`},
+
+    {t:"more", html:`<p>“Faithful and just” is the same description of God that stands behind the whole passage. It is why forgiveness is not uncertain: it depends on God being reliable, not on the sinner being impressive.</p>
+      <p>Note also that John writes “our sins”, including himself. He is not standing outside the problem he describes.</p>
+      <p>References: 1 John 1:8–10.</p>`}
+  ]},
+
+/* 5 ---------------------------------------------------------- */
+{ id:"provision", part:"Part one · God is light", title:"This is different",
+  blocks:[
+    {t:"text", html:`
+      <p class="lead">Sin is real — even, as you have just seen, where the claim holds.</p>
+      <p>So John stops. Nothing here is examined, and nothing is asked of you.</p>`},
+    {t:"reveal", start:"What has God provided?", next:"Next",
+      items:[
+        {text:"“My little children, I am writing these things to you so that you may not sin.”", ref:"1 John 2:1", say:"His hope is that they will not sin."},
+        {text:"“But if anyone does sin…”", ref:"1 John 2:1", say:"Not: if anyone fails. Simply: if anyone sins."},
+        {text:"“…we have an Advocate with the Father — Jesus Christ, the Righteous One.”", ref:"1 John 2:1", say:"An advocate speaks on your behalf."},
+        {text:"“He Himself is the atoning sacrifice for our sins — and not for ours only, but for the sins of the whole world.”", ref:"1 John 2:2", say:"His sacrifice deals with the sin itself."}
+      ],
+      summary:`<div class="decl t"><span class="k">Nothing is being weighed here</span>
+        <p>There is no condition to satisfy and no claim being examined. Sin is real. God has given Christ.</p>
+        <p>You have met these two before. They were among the four things John said at the beginning. There they were background. Here they answer a problem you have just seen.</p></div>`},
+    {t:"more", html:`<p>The word behind “Advocate” was used for someone called to stand beside another and speak for them. The same word is used elsewhere in John’s writings for the Holy Spirit.</p>
+      <p>“Atoning sacrifice” translates a word describing the sacrifice that turns away wrath and covers sin. John adds a striking phrase: the sacrifice is not limited to the people he is writing to.</p>
+      <p>References: 1 John 2:1–2.</p>`}
+  ]},
+
+/* 6 ---------------------------------------------------------- */
+{ id:"claim3", part:"Part one · God is light", title:"The next claim",
+  blocks:[
+    {t:"text", stage:"The claim", html:`
+      <div class="claim"><div class="k">The claim</div><div class="big">“I know Him.”</div><div class="ref">1 John 2:3</div></div>
+      <p>John does not answer this one in a single step. He looks at one thing, then another.</p>`},
+
+    {t:"assemble", stage:"What to look at",
+      q:"Put John’s first steps in order. Choose a line, then choose where it goes.",
+      rows:[{lab:"The claim"},{lab:"What John looks at first"},{lab:"What John looks at next"}],
+      items:[
+        {text:"“I know Him.”", ref:"2:3"},
+        {text:"Does he keep His commandments?", ref:"2:3"},
+        {text:"Does he keep His word?", ref:"2:5"}
+      ],
+      summary:``},
+
+    {t:"text", stage:"What follows each one", html:`
+      <p>Here is what John says at each step.</p>
+      <div class="pair" style="margin-bottom:18px">
+        <div class="panel b"><div class="inner" style="padding-top:16px">
+          <p class="subhead">He keeps His commandments</p>
+          <p class="verse">“By this we know that we have come to know Him.”<span class="ref">1 John 2:3</span></p>
+          <p class="subhead" style="margin-top:18px">He keeps His word</p>
+          <p class="verse">“In him the love of God has truly been made complete.”<span class="ref">1 John 2:5</span></p>
+        </div></div>
+        <div class="panel a"><div class="inner" style="padding-top:16px">
+          <p class="subhead">He does not keep His commandments</p>
+          <p class="verse">“He is a liar, and the truth is not in him.”<span class="ref">1 John 2:4</span></p>
+        </div></div>
+      </div>`},
+
+    {t:"choose", stage:"What do you think?", q:"John has now shown you two pieces of evidence. What do you think he concludes from them?",
+      options:[
+        {text:"That we can know we are in Him.", correct:true, reply:"That is what he says."},
+        {text:"That we will not sin again.", correct:false,
+         reply:"John has already said the opposite — that sin may happen, and that Christ speaks for us when it does. Try again."},
+        {text:"That we have earned God’s favour.", correct:false,
+         reply:"He does not put it in terms of earning anything. Try again."},
+        {text:"That God is faithful and righteous.", correct:false,
+         reply:"John said that at the start. It is not what he draws from this evidence. Try again."}
+      ]},
+
+    {t:"text", stage:"What John concludes", html:`
+      <p class="verse">“By this we know that we are in Him.”<span class="ref">1 John 2:5</span></p>
+      <p>John gives this conclusion after the evidence above. He does not attach it to just one step.</p>`},
+
+    {t:"more", html:`<p>A conclusion drawn from earlier evidence is sometimes called an inference. It matters here, because it means John is not offering a formula — do one thing, and therefore you are in Him. He lets the evidence build first.</p>
+      <p>“Keep” carries the sense of guarding or watching over something, not obeying a rule once.</p>
+      <p>References: 1 John 2:3–5.</p>`}
+  ]},
+
+/* 7 ---------------------------------------------------------- */
+{ id:"claim4", part:"Part one · God is light", title:"A shorter one",
+  blocks:[
+    {t:"text", stage:"The claim", html:`
+      <div class="claim"><div class="k">The claim</div><div class="big">“I abide in Him.”</div><div class="ref">1 John 2:6</div></div>
+      <p class="gloss">To abide is to stay, to remain.</p>`},
+
+    {t:"choose", stage:"What do you think?", q:"What does this claim call for?",
+      options:[
+        {text:"He should live the way Jesus lived.", correct:true,
+         reply:"Yes. “He ought himself also to walk just as He walked” (1 John 2:6)."},
+        {text:"He will never sin again.", correct:false,
+         reply:"John does not say that. He has just said the opposite — that sin may happen, and that Christ speaks for us when it does. Try again."},
+        {text:"He knows that he knows Him.", correct:false, reply:"That belonged to the previous claim. Try again."}
+      ]},
+
+    {t:"text", stage:"What John says", html:`
+      <p class="verse">“Whoever says he abides in Him ought himself also to walk just as He walked.”<span class="ref">1 John 2:6</span></p>
+      <p>John is saying what this claim calls for. He adds nothing else.</p>`},
+
+    {t:"more", html:`<p>“Ought” is the language of what is owed or fitting, not of what is guaranteed. John is describing what the claim commits a person to, not predicting what will automatically happen.</p>
+      <p>Reference: 1 John 2:6.</p>`}
+  ]},
+
+/* 8 ---------------------------------------------------------- */
+{ id:"claim5", part:"Part one · God is light", title:"The last claim",
+  blocks:[
+    {t:"text", stage:"The claim", html:`
+      <div class="claim"><div class="k">The claim</div><div class="big">“I am in the Light.”</div><div class="ref">1 John 2:9</div></div>
+      <p>Light and darkness came up before. This time John points to one thing that shows which a person is in: how they treat their brother.</p>`},
+
+    {t:"compare", stage:"What to look at", intro:``,
+      panels:[
+        {title:"He hates his brother", cue:"Open", tone:"a", html:`
+          <p class="verse">“He is in the darkness until now… he walks in the darkness and does not know where he is going, because the darkness has blinded his eyes.”<span class="ref">1 John 2:9, 11</span></p>
+          <p>What John names is not punishment. It is not knowing where you are going.</p>`},
+        {title:"He loves his brother", cue:"Open", tone:"b", html:`
+          <p class="verse">“He abides in the light, and there is no cause for stumbling in him.”<span class="ref">1 John 2:10</span></p>
+          <p>Nothing in him trips up himself or anyone else.</p>`}],
+      summary:``},
+
+    {t:"text", stage:"What John says", html:`
+      <p>The claim “I am in the Light” is not tested by words alone. John points to how a person treats his brother.</p>
+      <p>That is the last of the claims.</p>`},
+
+    {t:"more", html:`<p>“Brother” in this letter means a fellow believer, the person nearest at hand.</p>
+      <p>The phrase “no cause for stumbling in him” can be read either as nothing that makes him stumble, or nothing that makes others stumble. Both readings fit John’s point.</p>
+      <p>References: 1 John 2:9–11.</p>`}
+  ]},
+
+/* 9 ---------------------------------------------------------- */
+{ id:"assurance", part:"Part one · God is light", title:"Now the question changes",
+  blocks:[
+    {t:"text", html:`
+      <p>Five claims have been examined. John does not start a sixth.</p>
+      <p>He turns and speaks directly to his readers, and tells them what is true of them.</p>`},
+    {t:"reveal", start:"Read what he tells them", next:"Next",
+      items:[
+        {text:"“Your sins are forgiven you for His name’s sake.”", ref:"1 John 2:12"},
+        {text:"“You know Him who is from the beginning.”", ref:"1 John 2:13"},
+        {text:"“You know the Father.”", ref:"1 John 2:13"},
+        {text:"“You are strong, and the word of God abides in you, and you have overcome the evil one.”", ref:"1 John 2:14"}
+      ],
+      summary:`<div class="decl p"><span class="k">Why he wrote</span>
+        <p>John’s purpose is that his readers may know.</p>
+        <p class="verse" style="border-color:var(--purple)">“…that you may know that you have eternal life.”<span class="ref">1 John 5:13</span></p>
+        <p>The examinations are part of a larger purpose: that believers may know.</p></div>`},
+    {t:"more", html:`<p>John addresses different groups — little children, fathers, young men — and says something to each. The pattern is the same every time: he tells them what is already true of them.</p>
+      <p>What he tells them rests on their sins being forgiven, on knowing the Father, and on God’s word remaining in them.</p>
+      <p>References: 1 John 2:12–14; the purpose at 1 John 5:13.</p>`}
+  ]},
+
+/* 10 --------------------------------------------------------- */
+{ id:"allegiance", part:"Part one · God is light", title:"What does a person love?",
+  blocks:[
+    {t:"text", html:`
+      <p>The question now widens. It is no longer “does this claim match this life?”</p>
+      <p class="verse">“Do not love the world or the things in the world. If anyone loves the world, the love of the Father is not in him.”<span class="ref">1 John 2:15</span></p>
+      <p class="gloss">Here, “the world” means the way of life opposed to the Father.</p>`},
+    {t:"compare", intro:`<p>Two loves. Open each.</p>`,
+      panels:[
+        {title:"Loving the world", cue:"Open", tone:"a", html:`
+          <p class="verse">“For all that is in the world — the desires of the flesh, the desires of the eyes, and pride in possessions — is not from the Father but is from the world.”<span class="ref">1 John 2:16</span></p>
+          <p>Wanting what feels good. Wanting what looks good. Being proud of what you have.</p>
+          <p>And what follows: <b>the love of the Father is not in him.</b></p>`},
+        {title:"Doing the will of God", cue:"Open", tone:"b", html:`
+          <p class="verse">“…but whoever does the will of God abides forever.”<span class="ref">1 John 2:17</span></p>
+          <p>John does not describe this side as a feeling. He describes it as something done.</p>`}],
+      summary:`<p>This is not about how much a person knows. It is about what a person loves. John says the two loves cannot both be held.</p>`},
+    {t:"more", html:`<p>“The world” in this letter does not mean the planet, or the people in it. It means a whole way of living that leaves God out — what it values, what it wants, what it is proud of.</p>
+      <p>The three phrases in verse 16 are not three separate sins so much as three directions the same appetite takes: what the body wants, what the eye wants, and what a person boasts of having.</p>
+      <p>Reference: 1 John 2:15–16.</p>`}
+  ]},
+
+/* 11 --------------------------------------------------------- */
+{ id:"outcome", part:"Part one · God is light", title:"What lasts",
+  blocks:[
+    {t:"text", html:`<p>John now answers the question he has just asked.</p>`},
+    {t:"reveal", start:"Show the first", next:"Show the second",
+      items:[
+        {text:"“The world is passing away, along with its desires.”", ref:"1 John 2:17", say:"Everything on that side is temporary. It is already going."},
+        {text:"“But whoever does the will of God abides forever.”", ref:"1 John 2:17", say:"This side lasts."}
+      ],
+      summary:`<p>This is the answer to the question about love that John asked two verses earlier. Each love has an end, and the two ends are not the same.</p>`},
+    {t:"more", html:`<p>“Is passing away” is written in a form that means it is happening now, not that it will happen one day. The process is already under way.</p>
+      <p>Reference: 1 John 2:17.</p>`}
+  ]},
+
+/* 12 --------------------------------------------------------- */
+{ id:"confession1", part:"Part one · God is light", title:"A different kind of test",
+  blocks:[
+    {t:"text", stage:"Not a claim this time", html:`
+      <p>Every test so far began with someone speaking. <em>If we say…</em> <em>Whoever says…</em></p>
+      <p>Now John writes about people who have left.</p>
+      <p class="verse">“They went out from us, but they were not of us; for if they had been of us, they would have continued with us.”<span class="ref">1 John 2:19</span></p>
+      <p>And he puts what comes next the other way round. Nobody is quoted at all.</p>
+      <div class="claim conf"><div class="k">Not something said — something done</div><div class="big">Denying the Son, or confessing Him.</div><div class="ref">1 John 2:22–23</div></div>`},
+
+    {t:"compare", stage:"What John says", intro:`<p>Open each side.</p>`,
+      panels:[
+        {title:"Denies the Son", cue:"Open", tone:"a", html:`
+          <p class="verse">“Whoever denies the Son does not have the Father either.”<span class="ref">1 John 2:23</span></p>
+          <p>John does not write down anyone saying “I have the Father.” He puts it the other way round: whoever denies the Son does not have Him.</p>`},
+        {title:"Confesses the Son", cue:"Open", tone:"b", html:`
+          <p class="verse">“He who acknowledges the Son has the Father also.”<span class="ref">1 John 2:23</span></p>
+          <p>To confess here means to say openly who Jesus is, and to keep saying it.</p>`}],
+      summary:``},
+
+    {t:"choose", stage:"What do you think?", q:"Compare this with the five tests before it. What has changed?",
+      options:[
+        {text:"Nobody is quoted. John is not weighing a claim here — he says what confessing or denying the Son leads to.", correct:true,
+         reply:"Yes. The first five began with words someone said, and asked whether their life matched. This one begins with what a person does about the Son, and says what follows from it."},
+        {text:"Nothing has changed. It is the same test in different words.", correct:false,
+         reply:"Look at the opening of each of the earlier ones — “if we say”, “whoever says”. There is no such phrase here. Try again."},
+        {text:"It is about how a person behaves day to day.", correct:false,
+         reply:"Behaviour is not what this one turns on. It turns on the Son — denied or confessed. Try again."}
+      ]},
+
+    {t:"text", html:`
+      <p>And John names what is at stake:</p>
+      <p class="verse">“And this is the promise that He has promised us — eternal life.”<span class="ref">1 John 2:25</span></p>`},
+
+    {t:"more", html:`<p>The word for confess is <em>homologeō</em> — literally to say the same thing. It is the same verb John used back at 1:9 for confessing sins. The verb does not change; what is confessed does.</p>
+      <p>“Antichrist” in this letter is not one figure only. John writes that many have already come (2:18), and identifies them by what they deny about the Son.</p>
+      <p>References: 1 John 2:18–19, 2:22–23, 2:25.</p>`}
+  ]},
+
+/* 13 --------------------------------------------------------- */
+{ id:"born", part:"Part one · God is light", title:"Where any of this comes from",
+  blocks:[
+    {t:"text", html:`<p>John now goes underneath the tests, to what produces the life they have been examining.</p>`},
+
+    {t:"reveal", stage:"Where it comes from", start:"Begin", next:"Next",
+      items:[
+        {text:"“Everyone who practices righteousness is born of Him.”", ref:"1 John 2:29", say:"Born of — the first time John puts it this way. He will return to it again and again."},
+        {text:"“Behold what manner of love the Father has bestowed on us, that we should be called children of God!”", ref:"1 John 3:1"},
+        {text:"“Beloved, now we are children of God; and it has not yet been revealed what we shall be, but we know that when He is revealed, we shall be like Him, for we shall see Him as He is.”", ref:"1 John 3:2", say:"Something is already true, and something is not yet."}
+      ],
+      summary:`<p>This is not another test. It is where the life being tested came from.</p>`},
+
+    {t:"text", stage:"A hard place", html:`
+      <div class="decl hard"><span class="k">Two statements, side by side</span>
+        <p>John has already written this:</p>
+        <p class="verse">“If we say that we have no sin, we deceive ourselves, and the truth is not in us.”<span class="ref">1 John 1:8</span></p>
+        <p>And now he writes this:</p>
+        <p class="verse">“Whoever has been born of God does not sin, for His seed remains in him.”<span class="ref">1 John 3:9</span></p>
+        <p>Both are his. He sets them down in the same short letter and does not join them together for us here.</p>
+        <p style="margin-bottom:0">People have read the second one in more than one way. Those readings are worth knowing, and they are in More detail below — but they are readings, not something John states. The honest thing on this page is to let both sentences stand as he wrote them.</p>
+      </div>`},
+
+    {t:"choose", stage:"What is evident", q:"John then says that something makes it evident who belongs to God. He names two things. Which two?",
+      options:[
+        {text:"Practising righteousness, and loving your brother.", correct:true,
+         reply:"Both, joined together: “Whoever does not practice righteousness is not of God, nor is he who does not love his brother” (1 John 3:10). Two marks, one verdict."},
+        {text:"Believing rightly, and never sinning again.", correct:false,
+         reply:"Neither of those is what he names in this verse. Look at what he actually lists. Try again."},
+        {text:"Prayer, and reading what he wrote.", correct:false,
+         reply:"Neither appears here. Try again."}
+      ]},
+
+    {t:"text", html:`
+      <p class="verse">“In this the children of God and the children of the devil are manifest: Whoever does not practice righteousness is not of God, nor is he who does not love his brother.”<span class="ref">1 John 3:10</span></p>
+      <p>Keep those two in mind. John comes back to them, and to how they fit together, later in the letter.</p>`},
+
+    {t:"more", html:`<p><b>On 3:9.</b> The verb is in a form that can describe ongoing action, and many readers take it to mean that a person born of God does not go on sinning as a settled practice, rather than that he never commits a sin. Others read it as describing what the new birth is in itself, stated absolutely. John does not tell us which he means, and both readings are attempts to hold 3:9 together with 1:8. We are recording them, not choosing between them.</p>
+      <p><b>On “seed”.</b> The word is <em>sperma</em>. John does not explain it here.</p>
+      <p>References: 1 John 2:29; 3:1–2; 3:9–10.</p>`}
+  ]},
+
+/* 14 --------------------------------------------------------- */
+{ id:"bridge", part:"Part one · God is light", title:"Before you go on",
+  blocks:[
+    {t:"text", html:`<p>That is the first half of the letter. Four short questions, then where John turns next.</p>`},
+
+    {t:"choose", q:"What did the first five tests all have in common?",
+      options:[
+        {text:"Each began with something a person said, and asked whether their life matched it.", correct:true,
+         reply:"That is the pattern: a claim, something to look at, and what follows."},
+        {text:"Each asked how much a person knew.", correct:false, reply:"Knowledge is never the measure. Try again."},
+        {text:"Each gave a score.", correct:false, reply:"Nothing was scored anywhere. Try again."}
+      ]},
+
+    {t:"choose", q:"Two parts of the letter were not tests at all. Which two?",
+      options:[
+        {text:"What God has provided in Christ, and what John tells his readers they already know.", correct:true,
+         reply:"In both, nothing is examined and nothing is asked. He simply tells them."},
+        {text:"The test about sin, and the test about the light.", correct:false,
+         reply:"Both of those examine something a person says. Try again."},
+        {text:"The opening question, and the closing question about love.", correct:false,
+         reply:"The question about love does examine something. Try again."}
+      ]},
+
+    {t:"choose", q:"Then the pattern changed again, at “whoever denies the Son”. How?",
+      options:[
+        {text:"Nobody was quoted. It turned on the Son — confessed or denied — rather than on a claim being checked.", correct:true,
+         reply:"That difference matters, and it comes back twice more later in the letter."},
+        {text:"It was the same as the earlier tests.", correct:false,
+         reply:"The earlier ones all began with words someone spoke. This one does not. Try again."},
+        {text:"It was about loving your brother.", correct:false, reply:"That was a different test. Try again."}
+      ]},
+
+    {t:"choose", q:"And underneath all of it, where does John say the life being tested comes from?",
+      options:[
+        {text:"From being born of God.", correct:true,
+         reply:"“Everyone who practices righteousness is born of Him” (2:29). He returns to this repeatedly."},
+        {text:"From passing the tests.", correct:false,
+         reply:"The tests examine the life; they do not produce it. Try again."},
+        {text:"From keeping away from the world.", correct:false, reply:"That is not where he locates it. Try again."}
+      ]},
+
+    {t:"text", html:`
+      <div class="decl bridge"><span class="k">Where part two begins</span>
+        <p>Right at the start, John wrote: <em>this is the message we have heard from Him</em> — that God is light.</p>
+        <p>Now, halfway through, he says it a second time. The word he uses for “message” appears nowhere else in the New Testament, and he uses it exactly twice — once at the beginning, and once here:</p>
+        <p class="verse" style="border-color:var(--amber)">“For this is the message that you heard from the beginning, that we should love one another.”<span class="ref">1 John 3:11</span></p>
+        <p style="margin-bottom:0">Part two starts there.</p>
+      </div>`}
+  ]},
+
+/* ============================================================
+   PART TWO — "this is the message… that we should love one another"
+   ============================================================ */
+
+/* 15 --------------------------------------------------------- */
+{ id:"message2", part:"Part two · Love one another", title:"The message, a second time",
+  blocks:[
+    {t:"text", html:`
+      <p class="verse" style="border-color:var(--amber)">“For this is the message that you heard from the beginning, that we should love one another.”<span class="ref">1 John 3:11</span></p>
+      <p>The first half was set under one announcement: God is light. The second half is set under this one.</p>
+      <p>And John goes straight to the oldest example he can find of its opposite.</p>`},
+    {t:"reveal", start:"Begin", next:"Next",
+      items:[
+        {text:"“Not as Cain who was of the wicked one and murdered his brother.”", ref:"1 John 3:12"},
+        {text:"“We know that we have passed from death to life, because we love the brethren. He who does not love his brother abides in death.”", ref:"1 John 3:14", say:"“We know” — John will use that phrase again and again from here on."},
+        {text:"“Whoever hates his brother is a murderer, and you know that no murderer has eternal life abiding in him.”", ref:"1 John 3:15", say:"He puts hatred and murder in the same category. He does not soften it."}
+      ],
+      summary:`<p>Back in the first half, hating a brother meant walking in darkness. Here it means something heavier still.</p>`},
+    {t:"more", html:`<p>The word John uses for “message” — <em>angelia</em> — appears nowhere else in the New Testament. He uses it exactly twice: at 1:5 and here. That is why this verse marks a turn.</p>
+      <p>References: 1 John 3:11–15.</p>`}
+  ]},
+
+/* 16 --------------------------------------------------------- */
+{ id:"loveshown", part:"Part two · Love one another", title:"Love that is done, not said",
+  blocks:[
+    {t:"text", html:`
+      <p>John has been asking about love for a while now. Here he says what he means by it.</p>
+      <p class="verse">“By this we know love, because He laid down His life for us. And we also ought to lay down our lives for the brethren.”<span class="ref">1 John 3:16</span></p>
+      <p>The definition comes from what was done, not from what is felt.</p>`},
+    {t:"choose", q:"He then gives a small, ordinary example. What do you think it is?",
+      options:[
+        {text:"Someone with enough who sees a brother in need and shuts his heart against him.", correct:true,
+         reply:"“But whoever has this world’s goods, and sees his brother in need, and shuts up his heart from him, how does the love of God abide in him?” (3:17). From laying down a life to closing a hand — the same thing, at a smaller scale."},
+        {text:"Someone who says the wrong thing about Jesus.", correct:false,
+         reply:"That belongs to a different test in this letter. Here he stays with love. Try again."},
+        {text:"Someone who prays without meaning it.", correct:false, reply:"Not what he reaches for. Try again."}
+      ]},
+    {t:"text", html:`
+      <p class="verse">“My little children, let us not love in word or in tongue, but in deed and in truth.”<span class="ref">1 John 3:18</span></p>
+      <p>That sentence could stand over the whole letter.</p>`},
+    {t:"more", html:`<p>“Shuts up his heart” renders a phrase about closing one’s inward parts — the seat of compassion in that way of speaking. The picture is of a door being shut from the inside.</p>
+      <p>References: 1 John 3:16–18.</p>`}
+  ]},
+
+/* 17 --------------------------------------------------------- */
+{ id:"heart", part:"Part two · Love one another", title:"When your own heart condemns you",
+  blocks:[
+    {t:"text", html:`
+      <p>All this examining raises an obvious problem. What if you look at your own life and it accuses you?</p>
+      <p>John does not ignore that. He answers it.</p>`},
+    {t:"reveal", start:"What he says", next:"Next",
+      items:[
+        {text:"“And by this we know that we are of the truth, and shall assure our hearts before Him.”", ref:"1 John 3:19"},
+        {text:"“For if our heart condemns us, God is greater than our heart, and knows all things.”", ref:"1 John 3:20", say:"Not: your heart is wrong. Rather: God is greater than it, and knows everything it knows."},
+        {text:"“Beloved, if our heart does not condemn us, we have confidence toward God.”", ref:"1 John 3:21"}
+      ],
+      summary:`<div class="decl p"><span class="k">Worth noticing</span>
+        <p>This is the one place in the letter that speaks directly to a reader who is troubled by the tests. John does not withdraw them, and he does not tell the reader to try harder. He puts God above the accusing heart.</p></div>`},
+    {t:"more", html:`<p>3:20 has been read in more than one direction — as comfort, that God knows more than our heart does and is greater than its verdict; and as warning, that God knows more than our heart does and nothing is hidden from Him. The Greek allows both, and readers have divided. We are recording that rather than settling it.</p>
+      <p>References: 1 John 3:19–21.</p>`}
+  ]},
+
+/* 18 --------------------------------------------------------- */
+{ id:"onecommand", part:"Part two · Love one another", title:"One commandment, two parts",
+  blocks:[
+    {t:"text", html:`
+      <p>Now John states the commandment. Notice that he calls it <em>a</em> commandment, singular, and then names two things inside it.</p>
+      <p class="verse">“And this is His commandment: that we should believe on the name of His Son Jesus Christ and love one another, as He gave us commandment.”<span class="ref">1 John 3:23</span></p>`},
+    {t:"choose", q:"Look at what sits on either side of that verse — 3:22 and 3:24. What do both of them talk about?",
+      options:[
+        {text:"Keeping His commandments.", correct:true,
+         reply:"3:22 — “because we keep His commandments and do those things that are pleasing in His sight.” 3:24 — “Now he who keeps His commandments abides in Him, and He in him.” Believing and loving sit inside a frame of keeping."},
+        {text:"The coming judgment.", correct:false, reply:"That comes later, at 4:17. Try again."},
+        {text:"False teachers.", correct:false, reply:"Those were back in chapter 2, and return in chapter 4. Try again."}
+      ]},
+    {t:"text", html:`
+      <p>So three things are in play across these few verses: believing rightly about the Son, loving one another, and keeping His commandments. John will not separate them.</p>
+      <p class="verse">“And by this we know that He abides in us, by the Spirit whom He has given us.”<span class="ref">1 John 3:24</span></p>
+      <p>That last line opens the next question. If the Spirit is the evidence, how do you tell one spirit from another?</p>`},
+    {t:"more", html:`<p>In the Greek, “commandment” at the start of 3:23 is singular, and the clause that follows contains exactly two verbs — believe, and love. The closing phrase, “as He gave us commandment”, is not a third item; it points back to when the command was given.</p>
+      <p>References: 1 John 3:22–24.</p>`}
+  ]},
+
+/* 19 --------------------------------------------------------- */
+{ id:"spirits", part:"Part two · Love one another", title:"Testing the spirits",
+  blocks:[
+    {t:"text", stage:"Not a claim this time", html:`
+      <p class="verse">“Beloved, do not believe every spirit, but test the spirits, whether they are of God; because many false prophets have gone out into the world.”<span class="ref">1 John 4:1</span></p>
+      <p>This is the second time nobody is quoted. As with the Son in chapter 2, the test turns on what is confessed.</p>
+      <div class="claim conf"><div class="k">Not something said about oneself — something confessed</div><div class="big">That Jesus Christ has come in the flesh.</div><div class="ref">1 John 4:2–3</div></div>`},
+    {t:"compare", stage:"What John says", intro:`<p>Open each side.</p>`,
+      panels:[
+        {title:"Does not confess it", cue:"Open", tone:"a", html:`
+          <p class="verse">“And every spirit that does not confess that Jesus Christ has come in the flesh is not of God. And this is the spirit of the Antichrist, which you have heard was coming, and is now already in the world.”<span class="ref">1 John 4:3</span></p>`},
+        {title:"Confesses it", cue:"Open", tone:"b", html:`
+          <p class="verse">“Every spirit that confesses that Jesus Christ has come in the flesh is of God.”<span class="ref">1 John 4:2</span></p>
+          <p>In the flesh — a real body, a real life, really lived.</p>`}],
+      summary:``},
+    {t:"choose", stage:"What do you think?", q:"What is John <em>not</em> using as the test here?",
+      options:[
+        {text:"Anything impressive or supernatural. He tests what is said about Jesus, and nothing else.", correct:true,
+         reply:"That is the whole point of the passage. Prophets are being weighed, and the weighing is done on one question only."},
+        {text:"How a person treats their brother.", correct:false,
+         reply:"That is a real test in this letter, but it is not the one in front of us here. Try again."},
+        {text:"Whether a person keeps the commandments.", correct:false,
+         reply:"Also a real test elsewhere. Not this one. Try again."}
+      ]},
+    {t:"more", html:`<p>The oldest Greek copies differ slightly here. Some read the negative side in full — “does not confess that Jesus Christ has come in the flesh” — while others shorten it to “does not confess Jesus”. The positive side is not in doubt.</p>
+      <p>The verb translated “confess” is the same one used of confessing sins at 1:9 and of confessing the Son at 2:23. What changes between those places is not the verb but what is confessed.</p>
+      <p>References: 1 John 4:1–6.</p>`}
+  ]},
+
+/* 20 --------------------------------------------------------- */
+{ id:"godislove", part:"Part two · Love one another", title:"God is love",
+  blocks:[
+    {t:"text", html:`
+      <p>At the very beginning John wrote that God is light. Here he says the second thing of the same kind.</p>`},
+    {t:"reveal", start:"Begin", next:"Next",
+      items:[
+        {text:"“Beloved, let us love one another, for love is of God; and everyone who loves is born of God and knows God.”", ref:"1 John 4:7"},
+        {text:"“He who does not love does not know God, for God is love.”", ref:"1 John 4:8"},
+        {text:"“In this is love, not that we loved God, but that He loved us and sent His Son to be the propitiation for our sins.”", ref:"1 John 4:10", say:"The same word used back at 2:2 — the sacrifice that deals with sin."},
+        {text:"“No one has seen God at any time. If we love one another, God abides in us, and His love has been perfected in us.”", ref:"1 John 4:12", say:"Nobody has seen Him. This is what can be seen instead."}
+      ],
+      summary:`<p>Notice the order in 4:10. Not that we loved God — but that He loved us. Everything John asks of his readers comes after that, not before it.</p>`},
+    {t:"more", html:`<p>“Propitiation” at 4:10 is the same word as at 2:2, where it was John’s answer to the problem of sin. Here it is his definition of love.</p>
+      <p>References: 1 John 4:7–12.</p>`}
+  ]},
+
+/* 21 --------------------------------------------------------- */
+{ id:"confession3", part:"Part two · Love one another", title:"Abiding, and a third confession",
+  blocks:[
+    {t:"text", stage:"Not a claim this time", html:`
+      <p class="verse">“By this we know that we abide in Him, and He in us, because He has given us of His Spirit.”<span class="ref">1 John 4:13</span></p>
+      <div class="claim conf"><div class="k">The third time nobody is quoted</div><div class="big">That Jesus is the Son of God.</div><div class="ref">1 John 4:15</div></div>`},
+    {t:"text", stage:"What John says", html:`
+      <p class="verse">“Whoever confesses that Jesus is the Son of God, God abides in him, and he in God.”<span class="ref">1 John 4:15</span></p>
+      <div class="decl hard"><span class="k">Only one side is given</span>
+        <p>The two earlier confessions each had two sides — deny and confess, does not and does. This one has only one. John says what follows from confessing, and says nothing at all about the other direction here.</p>
+        <p style="margin-bottom:0">We are leaving that side empty, because he did.</p></div>
+      <p class="verse">“God is love, and he who abides in love abides in God, and God in him.”<span class="ref">1 John 4:16</span></p>
+      <p>That is the second time he says it.</p>`},
+    {t:"more", html:`<p>Elsewhere in the letter John does say what follows from not having the Son — “he who does not have the Son of God does not have life” (5:12). But that sentence is about having life, not about God abiding, and it belongs to its own argument in chapter 5. Bringing it here would put a conclusion into 4:15 that John did not put there.</p>
+      <p>References: 1 John 4:13–16.</p>`}
+  ]},
+
+/* 22 --------------------------------------------------------- */
+{ id:"fear", part:"Part two · Love one another", title:"Love and fear",
+  blocks:[
+    {t:"text", html:`
+      <p>John has been asking his readers to examine themselves for four chapters. Now he says what that examining is meant to produce — and what it is not.</p>`},
+    {t:"reveal", start:"Begin", next:"Next",
+      items:[
+        {text:"“Love has been perfected among us in this: that we may have boldness in the day of judgment; because as He is, so are we in this world.”", ref:"1 John 4:17"},
+        {text:"“There is no fear in love; but perfect love casts out fear, because fear involves torment. But he who fears has not been made perfect in love.”", ref:"1 John 4:18"},
+        {text:"“We love Him because He first loved us.”", ref:"1 John 4:19", say:"Four words in Greek do the work: His love came first."}
+      ],
+      summary:`<p>So the tests are not there to keep a person anxious. John says the opposite outright.</p>`},
+    {t:"more", html:`<p>“Boldness” is the same word John uses at 3:21 and again at 5:14 — a freedom to speak openly, the confidence of someone who does not need to hide.</p>
+      <p>References: 1 John 4:17–19.</p>`}
+  ]},
+
+/* 23 --------------------------------------------------------- */
+{ id:"claim9", part:"Part two · Love one another", title:"The last claim",
+  blocks:[
+    {t:"text", stage:"The claim", html:`
+      <div class="claim"><div class="k">The claim</div><div class="big">“I love God.”</div><div class="ref">1 John 4:20</div></div>
+      <p>Someone is speaking again. This is the same shape as the tests in the first half — and it is the last one in the letter.</p>`},
+    {t:"choose", stage:"What to look at", q:"What do you think John connects to it?",
+      options:[
+        {text:"Whether the person loves the brother he can actually see.", correct:true,
+         reply:"Yes — and he presses the logic: “he who does not love his brother whom he has seen, how can he love God whom he has not seen?” (4:20)."},
+        {text:"Whether the person prays often.", correct:false, reply:"Prayer comes later, at 5:14, and not as a test. Try again."},
+        {text:"Whether the person feels close to God.", correct:false, reply:"Feeling is never his measure. Try again."}
+      ]},
+    {t:"choose", stage:"What do you think?", q:"And what do you think he calls the person whose claim does not match?",
+      options:[
+        {text:"A liar.", correct:true,
+         reply:"“If someone says, ‘I love God,’ and hates his brother, he is a liar” (4:20). The same word he used at 2:4, for the person who says “I know Him” and does not keep His commandments."},
+        {text:"Weak.", correct:false, reply:"John does not soften it that way. Try again."},
+        {text:"Mistaken.", correct:false,
+         reply:"Not mistaken about a fact — something stronger. The word is the same one he used back in chapter 2. Try again."}
+      ]},
+    {t:"text", stage:"What John says", html:`
+      <p class="verse">“And this commandment we have from Him: that he who loves God must love his brother also.”<span class="ref">1 John 4:21</span></p>
+      <p>That is a command, not a verdict. John gives the sharp word to the one whose claim fails, and to the one whose claim holds he gives something to do.</p>`},
+    {t:"more", html:`<p>Notice how this test is built. The invisible claim — loving God — is checked against the visible one, loving a brother. John argues from the seen to the unseen, not the other way round.</p>
+      <p>References: 1 John 4:20–21.</p>`}
+  ]},
+
+/* 24 --------------------------------------------------------- */
+{ id:"together", part:"Part two · Love one another", title:"What holds it together",
+  blocks:[
+    {t:"text", html:`
+      <p>Across the letter John has used three kinds of evidence: what a person believes about the Son, how a person lives, and how a person treats a brother.</p>
+      <p>Now watch what he does with them.</p>
+      <p class="verse">“Whoever believes that Jesus is the Christ is born of God, and everyone who loves Him who begot also loves him who is begotten of Him.”<span class="ref">1 John 5:1</span></p>
+      <p class="verse">“By this we know that we love the children of God, when we love God <b>and</b> keep His commandments.”<span class="ref">1 John 5:2</span></p>
+      <p>Two things, joined by <em>and</em>. Then the very next sentence:</p>
+      <p class="verse">“<b>For</b> this is the love of God, that we keep His commandments.”<span class="ref">1 John 5:3</span></p>`},
+    {t:"choose", q:"He has just listed loving God and keeping His commandments as two things. Then he says <em>this is the love of God, that we keep His commandments</em>. What is he doing?",
+      options:[
+        {text:"Tying them together. He distinguishes them, and then will not let them stand apart.", correct:true,
+         reply:"That is his habit throughout. He separates believing, obeying and loving enough to test them one at a time — and then binds them so that none can be claimed without the others."},
+        {text:"Contradicting what he just said.", correct:false,
+         reply:"Look at the word that joins the two sentences: <em>for</em>. The second is his reason for the first, not a reversal of it. Try again."},
+        {text:"Replacing love with rule-keeping.", correct:false,
+         reply:"He keeps both. And he has already said where love starts: “We love Him because He first loved us” (4:19). Try again."}
+      ]},
+    {t:"text", html:`
+      <p class="verse">“For whatever is born of God overcomes the world. And this is the victory that has overcome the world — our faith.”<span class="ref">1 John 5:4</span></p>
+      <p class="verse">“Who is he who overcomes the world, but he who believes that Jesus is the Son of God?”<span class="ref">1 John 5:5</span></p>`},
+    {t:"more", html:`<p>Three places show the binding at work. 3:23 folds believing and loving into a single commandment. 5:1 ties believing to loving. 5:3 defines love of God as keeping His commandments. Meanwhile 3:10 and 5:2 keep them distinct enough to be told apart. Both things are true at once, and the letter does not resolve them into one.</p>
+      <p>References: 1 John 5:1–5.</p>`}
+  ]},
+
+/* 25 --------------------------------------------------------- */
+{ id:"testimony", part:"Part two · Love one another", title:"The testimony, and why he wrote",
+  blocks:[
+    {t:"text", html:`
+      <p>Everything so far has asked what a person’s life shows. John now turns to what God has said.</p>`},
+    {t:"reveal", start:"Begin", next:"Next",
+      items:[
+        {text:"“If we receive the witness of men, the witness of God is greater; for this is the witness of God which He has testified of His Son.”", ref:"1 John 5:9"},
+        {text:"“And this is the testimony: that God has given us eternal life, and this life is in His Son.”", ref:"1 John 5:11"},
+        {text:"“He who has the Son has life; he who does not have the Son of God does not have life.”", ref:"1 John 5:12", say:"Here — and only here — John states both sides of having the Son."}
+      ],
+      summary:``},
+    {t:"text", html:`
+      <div class="decl p"><span class="k">Why he wrote</span>
+        <p>Right after that, John says plainly what the whole letter has been for.</p>
+        <p class="verse" style="border-color:var(--purple)">“These things I have written to you who believe in the name of the Son of God, that you may know that you have eternal life.”<span class="ref">1 John 5:13</span></p>
+        <p style="margin-bottom:0">Not so that anyone would keep testing themselves without end. So that they would know.</p></div>`},
+    {t:"more", html:`<p>5:6–8 speaks of water, blood and the Spirit bearing witness. John does not explain what he means by water and blood, and readers have taken them in more than one way — most often as the baptism and the death of Jesus. That is a reading, not something he states.</p>
+      <p>References: 1 John 5:6–13.</p>`}
+  ]},
+
+/* 26 --------------------------------------------------------- */
+{ id:"notexplained", part:"Part two · Love one another", title:"A place John does not explain",
+  blocks:[
+    {t:"text", html:`
+      <p class="verse">“Now this is the confidence that we have in Him, that if we ask anything according to His will, He hears us.”<span class="ref">1 John 5:14</span></p>
+      <p>He then applies it to praying for a brother who is sinning — and says something he leaves unexplained.</p>`},
+    {t:"text", html:`
+      <div class="decl hard"><span class="k">He raises it, then stops</span>
+        <p class="verse">“If anyone sees his brother sinning a sin which does not lead to death, he will ask, and He will give him life for those who commit sin not leading to death. There is sin leading to death. I do not say that he should pray about that.”<span class="ref">1 John 5:16</span></p>
+        <p>John does not say what the sin leading to death is. He does not forbid praying about it either — he says only that he is not telling them to.</p>
+        <p style="margin-bottom:0">People have proposed answers for centuries. He supplies none, so neither do we.</p></div>
+      <p class="verse">“All unrighteousness is sin, and there is sin not leading to death.”<span class="ref">1 John 5:17</span></p>`},
+    {t:"more", html:`<p>Proposals have included deliberate apostasy, the denial of Christ that the letter has been opposing throughout, and physical death as a consequence of sin. Each is an attempt to fill a gap John left open. None is stated in the letter.</p>
+      <p>References: 1 John 5:14–17.</p>`}
+  ]},
+
+/* 27 --------------------------------------------------------- */
+{ id:"weknow", part:"Part two · Love one another", title:"The three things we know",
+  blocks:[
+    {t:"text", html:`
+      <p>The letter began with a question about how anyone can tell. It ends with three sentences that all start the same way.</p>`},
+    {t:"reveal", start:"Show the first", next:"Show the next",
+      items:[
+        {text:"“We know that whoever is born of God does not sin; but he who has been born of God keeps himself, and the wicked one does not touch him.”", ref:"1 John 5:18", say:"The same statement we met at 3:9. We let it stand then, and we let it stand now."},
+        {text:"“We know that we are of God, and the whole world lies under the sway of the wicked one.”", ref:"1 John 5:19"},
+        {text:"“And we know that the Son of God has come and has given us an understanding, that we may know Him who is true; and we are in Him who is true, in His Son Jesus Christ. This is the true God and eternal life.”", ref:"1 John 5:20", say:"He has come. That is where the knowing rests."}
+      ],
+      summary:`<p>Then one last line, with nothing added to it:</p>
+        <p class="verse">“Little children, keep yourselves from idols.”<span class="ref">1 John 5:21</span></p>`},
+    {t:"more", html:`<p>Each of those three verses opens with the same Greek word, <em>oidamen</em> — we know. John uses it steadily through the letter and stacks three of them here at the end.</p>
+      <p>He gives no explanation of the closing line about idols, and no farewell after it.</p>
+      <p>References: 1 John 5:18–21.</p>`}
+  ]},
+
+/* 28 --------------------------------------------------------- */
+{ id:"recap", part:"Part two · Love one another", title:"Put it back together",
+  blocks:[
+    {t:"text", html:`<p>Eight questions across the whole letter. They are about how the parts fit.</p>`},
+
+    {t:"choose", q:"1. What kinds of statements did John examine?",
+      options:[
+        {text:"Claims people make about themselves — “I know Him”, “I am in the Light”, “I love God”.", correct:true,
+         reply:"Six of them, spread across the letter, each checked against the person’s life."},
+        {text:"Statements about who God is.", correct:false,
+         reply:"Those he states and builds on. He never tests them. Try again."},
+        {text:"Predictions about the future.", correct:false, reply:"Not those. Try again."}
+      ]},
+
+    {t:"choose", q:"2. What did he connect those claims to?",
+      options:[
+        {text:"How the person actually lives — the walk, the commandments, the treatment of a brother.", correct:true,
+         reply:"Every time. Never to feeling, sincerity or knowledge."},
+        {text:"How certain the person sounds.", correct:false, reply:"Never his measure. Try again."},
+        {text:"How much the person has suffered.", correct:false, reply:"That never comes into it. Try again."}
+      ]},
+
+    {t:"choose", q:"3. Three times, nobody was quoted at all. What did those tests turn on?",
+      options:[
+        {text:"Confessing or denying the Son — that He is the Christ, that He came in the flesh, that He is the Son of God.", correct:true,
+         reply:"2:23, 4:2–3 and 4:15. A different shape from the spoken claims, and John uses it at three separate points."},
+        {text:"How often a person prays.", correct:false, reply:"Prayer is never used as a test. Try again."},
+        {text:"Whether a person gives to the poor.", correct:false,
+         reply:"3:17 raises that, but as part of what love looks like — not as one of these three. Try again."}
+      ]},
+
+    {t:"choose", q:"4. Twice he stopped examining and simply told his readers something. What?",
+      options:[
+        {text:"What God has provided in Christ, and what is already true of them.", correct:true,
+         reply:"2:1–2 and 2:12–14. In both, nothing is examined and nothing is required."},
+        {text:"That they should try harder.", correct:false, reply:"He never says it. Try again."},
+        {text:"That the tests no longer apply.", correct:false,
+         reply:"He does not withdraw them. He shows what they are for. Try again."}
+      ]},
+
+    {t:"choose", q:"5. Where does he say the life being examined comes from?",
+      options:[
+        {text:"From being born of God.", correct:true,
+         reply:"2:29, 3:9, 4:7, 5:1, 5:4, 5:18. The tests examine that life; they do not produce it."},
+        {text:"From passing the tests.", correct:false, reply:"The other way round. Try again."},
+        {text:"From avoiding the world.", correct:false, reply:"Not where he locates it. Try again."}
+      ]},
+
+    {t:"choose", q:"6. He says “this is the message” exactly twice. What are the two?",
+      options:[
+        {text:"God is light — and, that we should love one another.", correct:true,
+         reply:"1:5 and 3:11. The two halves of the letter sit under those two announcements."},
+        {text:"God is light — and, keep yourselves from idols.", correct:false,
+         reply:"The second is the closing line, and he calls it no such thing. Try again."},
+        {text:"That Jesus came in the flesh — and, that God is love.", correct:false,
+         reply:"Both are in the letter, but neither is introduced that way. Try again."}
+      ]},
+
+    {t:"choose", q:"7. He uses three kinds of evidence — belief about the Son, obedience, and love. What does he do with them?",
+      options:[
+        {text:"He keeps them distinct enough to test one at a time, then binds them so none can be claimed without the others.", correct:true,
+         reply:"3:10 and 5:2 hold them apart. 3:23, 5:1 and 5:3 tie them together. Both at once, and he never resolves it into one."},
+        {text:"He ranks them, with belief first and love last.", correct:false,
+         reply:"He never ranks them. Try again."},
+        {text:"He treats them as three separate tests you can pass one at a time.", correct:false,
+         reply:"That is what 5:3 rules out — he defines the love of God as keeping His commandments. They interlock. Try again."}
+      ]},
+
+    {t:"choose", q:"8. And why did he write?",
+      options:[
+        {text:"So that his readers would know that they have eternal life.", correct:true,
+         reply:"“These things I have written to you who believe in the name of the Son of God, that you may know that you have eternal life” (5:13). The examining was the road, not the destination."},
+        {text:"To settle an argument about church leadership.", correct:false, reply:"He never raises it. Try again."},
+        {text:"To warn them that they cannot be sure.", correct:false,
+         reply:"The opposite of what he says. Try again."}
+      ]}
+  ]},
+
+/* 29 --------------------------------------------------------- */
+{ id:"close", part:"Part two · Love one another", title:"What you have just followed",
+  blocks:[
+    {t:"text", html:`
+      <p class="lead">John takes claims about knowing God and asks what those claims look like in a person’s life.</p>
+      <p>He deals honestly with sin and says what God has provided in Christ. He tests what is confessed about the Son. He goes underneath all of it to being born of God. He announces that God is light, and then that we should love one another. He asks where a person’s love finally lies. And he leaves two hard places standing without smoothing them over.</p>
+      <p>Then he says why he wrote it:</p>
+      <p class="verse">“…that you may know that you have eternal life.”<span class="ref">1 John 5:13</span></p>`},
+    {t:"text", html:`
+      <div class="callout quiet"><span class="k">If you want to sit with it</span>
+      Three questions worth thinking about, with no answers required here: What is John claiming? What reasons does he give? And if it were true, what would follow?</div>
+      <p>You can go back through any part of it, or start again from the beginning.</p>`}
+  ]}
+
+];
+
+/* ============================================================
+   STORAGE
+   Everything optional. If the browser refuses (private mode,
+   storage disabled, file:// in some browsers), the page carries
+   on with nothing remembered.
+   ============================================================ */
+const KEY = "1john.v1";
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return {};
+    const o = JSON.parse(raw);
+    return (o && typeof o === "object") ? o : {};
+  }catch(e){ return {}; }
+}
+function save(patch){
+  try{
+    const o = Object.assign(load(), patch);
+    localStorage.setItem(KEY, JSON.stringify(o));
+  }catch(e){ /* nothing to do; the visit simply is not remembered */ }
+}
+function forget(){
+  try{ localStorage.removeItem(KEY); }catch(e){}
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const STATE = { i:0, progress:{} };
+(function restore(){
+  const s = load();
+  if(typeof s.i === "number" && s.i >= 0 && s.i < SCREENS.length) STATE.i = s.i;
+  if(s.progress && typeof s.progress === "object") STATE.progress = s.progress;
+})();
+function persist(){ save({ i:STATE.i, progress:STATE.progress }); }
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = s => document.querySelector(s);
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+function say(msg){ const l = $("#live"); l.textContent = ""; setTimeout(() => l.textContent = msg, 40); }
+function shuffle(a){ const b = a.slice(); for(let i=b.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; [b[i],b[j]]=[b[j],b[i]]; } return b; }
+
+/* ============================================================
+   BLOCK BUILDERS
+   ============================================================ */
+const BUILD = {};
+
+BUILD.text = (b, pre, done) => { const n = el("div","",b.html); done(); return n; };
+
+BUILD.more = (b, pre, done) => {
+  const d = el("details","more");
+  d.innerHTML = '<summary>More detail</summary><div class="in">'+b.html+'</div>';
+  done(); return d;
+};
+
+BUILD.reveal = (b, pre, done) => {
+  const box = el("div");
+  const list = el("div","steps");
+  box.appendChild(list);
+  let k = 0;
+  const add = () => {
+    const it = b.items[k]; k++;
+    const s = el("div","stepitem");
+    s.innerHTML = '<div class="txt">'+it.text+'</div>'
+      + (it.ref ? '<div class="ref">'+it.ref+'</div>' : '')
+      + (it.say ? '<div class="say">'+it.say+'</div>' : '');
+    list.appendChild(s);
+  };
+  if(pre){
+    while(k < b.items.length) add();
+    if(b.summary) box.appendChild(el("div","",b.summary));
+    done(); return box;
+  }
+  const btn = el("button","btn primary", b.start || "Show the first");
+  btn.type = "button";
+  btn.addEventListener("click", () => {
+    add();
+    if(k >= b.items.length){
+      btn.remove();
+      if(b.summary) box.appendChild(el("div","",b.summary));
+      say("Complete."); done();
+    }else{
+      btn.textContent = b.next || "Next";
+      say("Showing " + k + " of " + b.items.length + ".");
+    }
+  });
+  box.appendChild(btn);
+  return box;
+};
+
+BUILD.compare = (b, pre, done) => {
+  const box = el("div");
+  if(b.intro) box.appendChild(el("div","",b.intro));
+  const pair = el("div","pair");
+  const opened = new Set();
+  const tail = el("div");
+  b.panels.forEach((p, idx) => {
+    const panel = el("div","panel " + (p.tone || ""));
+    const btn = el("button");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded","false");
+    btn.innerHTML = '<span class="ttl">'+p.title+'</span><span class="cue">'+(p.cue||"Open")+'</span>';
+    const inner = el("div","inner", p.html);
+    inner.hidden = true;
+    btn.addEventListener("click", () => {
+      const isOpen = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+      inner.hidden = isOpen;
+      btn.querySelector(".cue").textContent = isOpen ? (p.cue||"Open") : "";
+      if(!isOpen){ opened.add(idx); check(); }
+    });
+    panel.appendChild(btn); panel.appendChild(inner);
+    pair.appendChild(panel);
+    if(pre){ btn.setAttribute("aria-expanded","true"); inner.hidden=false; btn.querySelector(".cue").textContent=""; opened.add(idx); }
+  });
+  const hint = el("p","hintline","Open both to continue.");
+  function check(){
+    if(opened.size >= b.panels.length && !tail.dataset.f){
+      tail.dataset.f = "1"; hint.remove();
+      if(b.summary) tail.innerHTML = b.summary;
+      say("Both open."); done();
+    }
+  }
+  box.appendChild(pair);
+  if(!pre) box.appendChild(hint);
+  box.appendChild(tail);
+  if(pre) check();
+  return box;
+};
+
+BUILD.choose = (b, pre, done) => {
+  const box = el("div");
+  box.appendChild(el("p","q", b.q));
+  const opts = el("div","opts");
+  const reply = el("div","reply");
+  reply.setAttribute("role","status");
+  let solved = false;
+  const order = pre ? b.options.map((o,i)=>i) : shuffle(b.options.map((o,i)=>i));
+  order.forEach(i => {
+    const o = b.options[i];
+    const btn = el("button","opt",'<span class="m"></span><span>'+o.text+'</span>');
+    btn.type = "button";
+    if(pre && o.correct){ btn.dataset.s = "y"; reply.dataset.k = "y"; reply.innerHTML = o.reply || ""; }
+    if(pre) btn.disabled = true;
+    btn.addEventListener("click", () => {
+      if(solved) return;
+      if(o.correct){
+        solved = true; btn.dataset.s = "y";
+        Array.from(opts.children).forEach(c => c.disabled = true);
+        reply.dataset.k = "y"; reply.innerHTML = o.reply || "";
+        say("Yes. " + (o.reply || "")); done();
+      }else{
+        btn.dataset.s = "n"; btn.disabled = true;
+        reply.dataset.k = "n";
+        reply.innerHTML = o.reply || "Not that one. Have another look.";
+        say(o.reply || "Not that one.");
+      }
+    });
+    opts.appendChild(btn);
+  });
+  box.appendChild(opts); box.appendChild(reply);
+  if(pre) done();
+  return box;
+};
+
+BUILD.assemble = (b, pre, done) => {
+  const box = el("div");
+  box.appendChild(el("p","q", b.q));
+  const rows = el("div","rows");
+  const chips = el("div","chips");
+  const tail = el("div");
+  const placed = new Array(b.items.length).fill(null);
+  let picked = null, solved = false;
+  const chipEls = {};
+  const label = it => it.text + (it.ref ? ' <span style="color:var(--muted)">(' + it.ref + ')</span>' : '');
+
+  const rowEls = b.rows.map((r, i) => {
+    const row = el("div","row");
+    row.setAttribute("role","button"); row.setAttribute("tabindex","0");
+    row.setAttribute("aria-label", r.lab + ", empty");
+    row.innerHTML = '<span class="lab">' + r.lab + '</span>';
+    const act = () => {
+      if(solved) return;
+      if(placed[i] !== null){
+        const n = placed[i]; placed[i] = null;
+        const f = row.querySelector(".filled"); if(f) f.remove();
+        chipEls[n].disabled = false;
+        row.setAttribute("aria-label", r.lab + ", empty");
+        say("Removed."); return;
+      }
+      if(picked === null){ say("Choose a line first."); return; }
+      place(i, picked); picked = null;
+    };
+    row.addEventListener("click", act);
+    row.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); act(); } });
+    rows.appendChild(row);
+    return row;
+  });
+
+  function place(rowIndex, n){
+    placed[rowIndex] = n;
+    rowEls[rowIndex].appendChild(el("div","filled", label(b.items[n])));
+    rowEls[rowIndex].setAttribute("aria-label", b.rows[rowIndex].lab + ", filled");
+    chipEls[n].disabled = true; chipEls[n].removeAttribute("data-pick");
+    say("Placed.");
+  }
+
+  shuffle(b.items.map((x,i)=>i)).forEach(n => {
+    const c = el("button","chip", label(b.items[n]));
+    c.type = "button";
+    c.addEventListener("click", () => {
+      if(solved) return;
+      Object.values(chipEls).forEach(x => x.removeAttribute("data-pick"));
+      picked = n; c.dataset.pick = "1";
+      say("Line chosen. Now choose where it goes.");
+    });
+    chipEls[n] = c; chips.appendChild(c);
+  });
+
+  const reply = el("div","reply"); reply.setAttribute("role","status");
+  const check = el("button","btn primary","Check"); check.type="button";
+  const help = el("button","btn link","Show me the order"); help.type="button";
+  const row2 = el("div");
+  row2.style.cssText = "display:flex;gap:12px;align-items:center;flex-wrap:wrap";
+  row2.appendChild(check); row2.appendChild(help);
+
+  function finish(){
+    solved = true;
+    rowEls.forEach(r => r.dataset.s = "y");
+    Object.values(chipEls).forEach(c => c.disabled = true);
+    row2.remove(); reply.remove();
+    if(b.summary) tail.innerHTML = b.summary;
+    done();
+  }
+  check.addEventListener("click", () => {
+    if(placed.some(p => p === null)){ reply.dataset.k="n"; reply.textContent="Fill every line first."; say("Fill every line first."); return; }
+    let ok = true;
+    placed.forEach((n,i) => { const right = (n===i); rowEls[i].dataset.s = right?"y":"n"; if(!right) ok=false; });
+    if(ok){ say("That is the order."); finish(); }
+    else{ reply.dataset.k="n"; reply.textContent="Some lines are not in the right place. Take them out and try again."; say("Some lines are in the wrong place."); }
+  });
+  help.addEventListener("click", () => {
+    rowEls.forEach((r,i) => {
+      const f = r.querySelector(".filled"); if(f) f.remove();
+      r.appendChild(el("div","filled", label(b.items[i]))); placed[i] = i;
+    });
+    say("The order is shown."); finish();
+  });
+
+  if(pre){
+    rowEls.forEach((r,i) => { r.appendChild(el("div","filled", label(b.items[i]))); r.dataset.s="y"; });
+    Object.values(chipEls).forEach(c => c.disabled = true);
+    if(b.summary) tail.innerHTML = b.summary;
+    box.appendChild(el("p","subhead","Choose from these")); box.appendChild(chips);
+    box.appendChild(el("p","subhead","Put them in order here")); box.appendChild(rows);
+    box.appendChild(tail); done(); return box;
+  }
+  box.appendChild(el("p","subhead","Choose from these")); box.appendChild(chips);
+  box.appendChild(el("p","subhead","Put them in order here")); box.appendChild(rows);
+  box.appendChild(row2); box.appendChild(reply); box.appendChild(tail);
+  return box;
+};
+
+/* ============================================================
+   THE REASONING RAIL
+   Built from the stages a given examination actually uses.
+   It is deliberately not the same on every claim.
+   ============================================================ */
+function buildRail(sc){
+  const rail = $("#rail"), layout = $("#layout");
+  const stages = sc.blocks.map((b,i)=>({label:b.stage,i})).filter(x=>x.label);
+  if(!stages.length){ rail.hidden = true; rail.innerHTML = ""; layout.classList.remove("railed"); return null; }
+  rail.hidden = false; layout.classList.add("railed");
+  const ol = el("ol");
+  stages.forEach(s => { const li = el("li","",s.label); li.dataset.for = s.i; ol.appendChild(li); });
+  rail.innerHTML = ""; rail.appendChild(ol);
+  return stages;
+}
+function markRail(blockIndex){
+  const items = document.querySelectorAll("#rail li");
+  let hit = -1;
+  items.forEach((li,n) => { if(Number(li.dataset.for) <= blockIndex) hit = n; });
+  items.forEach((li,n) => {
+    li.removeAttribute("data-now");
+    if(n <= hit) li.dataset.on = "1"; else li.removeAttribute("data-on");
+  });
+  if(hit >= 0){
+    items[hit].dataset.now = "1";
+    const ol = items[hit].parentElement;
+    if(ol && ol.scrollWidth > ol.clientWidth){
+      const target = items[hit].offsetLeft - 12;
+      if(typeof ol.scrollTo === "function") ol.scrollTo({left:target, behavior:"smooth"});
+      else ol.scrollLeft = target;
+    }
+  }
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function renderScreen(){
+  const sc = SCREENS[STATE.i];
+  const stage = $("#stage");
+  stage.innerHTML = "";
+  buildRail(sc);
+
+  const h = el("h1","", sc.title);
+  h.id = "screen-title"; h.tabIndex = -1;
+  stage.appendChild(h);
+  const body = el("div");
+  stage.appendChild(body);
+
+  const finished = STATE.progress[sc.id] || 0;
+  let k = 0, syncPhase = false;
+
+  function record(idx){
+    if(STATE.progress[sc.id] === undefined || STATE.progress[sc.id] < idx + 1){
+      STATE.progress[sc.id] = idx + 1;
+      persist();
+    }
+  }
+  function step(){
+    while(k < sc.blocks.length){
+      const b = sc.blocks[k], idx = k;
+      const pre = idx < finished;
+      let advanced = false;
+      syncPhase = true;
+      const node = BUILD[b.t](b, pre, () => {
+        if(advanced) return;
+        advanced = true; record(idx);
+        if(!syncPhase){ k = idx + 1; markRail(k - 1); step(); }
+      });
+      syncPhase = false;
+      body.appendChild(node);
+      markRail(idx);
+      if(!advanced){ updateNav(false); return; }
+      k = idx + 1;
+    }
+    markRail(sc.blocks.length);
+    updateNav(true);
+  }
+  step();
+  updateChrome();
+}
+
+function updateNav(complete){
+  const n = $("#next"); if(n) n.disabled = !complete;
+}
+function updateChrome(){
+  $("#count").textContent = (STATE.i + 1) + " / " + SCREENS.length;
+  $("#part").textContent = SCREENS[STATE.i].part || "";
+  $("#bar").style.width = Math.round((STATE.i / (SCREENS.length - 1)) * 100) + "%";
+  const n = $("#next"), b = $("#back");
+  if(b) b.disabled = STATE.i === 0;
+  if(n) n.textContent = (STATE.i === SCREENS.length - 1) ? "Start again" : "Continue";
+}
+function buildFooter(){
+  const f = $("#foot"); f.innerHTML = "";
+  const nav = el("div","nav");
+  const back = el("button","btn","Back"); back.type="button"; back.id="back";
+  const next = el("button","btn primary","Continue"); next.type="button"; next.id="next";
+  back.addEventListener("click", () => go(STATE.i - 1));
+  next.addEventListener("click", () => { if(STATE.i === SCREENS.length - 1) restart(); else go(STATE.i + 1); });
+  nav.appendChild(back); nav.appendChild(el("span","sp")); nav.appendChild(next);
+  f.appendChild(nav);
+}
+function go(i, opts){
+  if(i < 0 || i >= SCREENS.length) return;
+  STATE.i = i; persist();
+  renderScreen();
+  if(!(opts && opts.silent)) setHash("#/walk/" + (i + 1));
+  const h = $("#screen-title");
+  if(h){ try{ h.focus({preventScroll:true}); }catch(e){ h.focus(); } }
+  window.scrollTo(0,0);
+}
+function restart(){
+  STATE.i = 0; STATE.progress = {}; persist();
+  renderScreen(); setHash("#/walk/1"); window.scrollTo(0,0);
+  say("Started again from the beginning.");
+}
+
+/* ============================================================
+   THE FIVE-MINUTE READ
+   Its own small behaviours, wired once, the first time it is shown.
+   ============================================================ */
+let shortReady = false;
+function initShort(){
+  if(shortReady) return;
+  shortReady = true;
+
+  const rb = $("#r-btn");
+  if(rb) rb.addEventListener("click", () => {
+    const body = $("#r-body");
+    if(body) body.hidden = false;
+    rb.setAttribute("aria-expanded","true");
+    rb.parentElement.remove();
+    say("Shown.");
+  });
+
+  document.querySelectorAll("#view-short .card > button, #view-short .panel > button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      const inner = btn.parentElement.querySelector(".in, .inner");
+      if(inner) inner.hidden = open;
+      const plus = btn.querySelector(".plus");
+      if(plus) plus.textContent = open ? "+" : "–";
+      const cue = btn.querySelector(".cue");
+      if(cue) cue.textContent = open ? "Open" : "";
+    });
+  });
+}
+
+/* ============================================================
+   VIEWS AND ROUTING
+   #/            the two ways in
+   #/read        the five-minute read
+   #/walk/12     the walkthrough, at a given screen
+   ============================================================ */
+let VIEW = "home";
+let hashLock = false;
+function setHash(h){
+  if(location.hash === h) return;
+  hashLock = true;
+  try{ history.replaceState(null, "", h); }
+  catch(e){ location.hash = h; }
+  setTimeout(() => hashLock = false, 0);
+}
+function showView(name){
+  VIEW = name;
+  $("#view-home").hidden = name !== "home";
+  $("#view-short").hidden = name !== "short";
+  $("#view-guide").hidden = name !== "guide";
+  $("#foot-guide").hidden = name !== "guide";
+  $("#count").hidden = name !== "guide";
+  $("#barwrap").hidden = name !== "guide";
+  $("#restart").hidden = name !== "guide";
+  $("#home-btn").hidden = name === "home";
+  if(name !== "guide") $("#part").textContent = "";
+  document.body.dataset.view = name;
+}
+function openHome(opts){
+  showView("home");
+  paintResume();
+  if(!(opts && opts.silent)) setHash("#/");
+  focusHeading($("#home-title"), opts);
+  window.scrollTo(0,0);
+}
+function openShort(opts){
+  showView("short");
+  initShort();
+  if(!(opts && opts.silent)) setHash("#/read");
+  focusHeading($("#short-title"), opts);
+  window.scrollTo(0,0);
+}
+function openGuide(i, opts){
+  showView("guide");
+  if(typeof i === "number") STATE.i = Math.max(0, Math.min(SCREENS.length - 1, i));
+  persist();
+  renderScreen();
+  if(!(opts && opts.silent)) setHash("#/walk/" + (STATE.i + 1));
+  focusHeading($("#screen-title"), opts);
+  window.scrollTo(0,0);
+}
+function focusHeading(node, opts){
+  if(!node) return;
+  if(opts && opts.focus === false) return;   /* nothing to announce on first paint */
+  try{ node.focus({preventScroll:true}); }catch(e){ node.focus(); }
+}
+function route(opts){
+  const h = location.hash || "";
+  const m = h.match(/^#\/walk(?:\/(\d+))?$/);
+  if(m){ openGuide(m[1] ? (parseInt(m[1],10) - 1) : STATE.i, opts); return; }
+  if(/^#\/read$/.test(h)){ openShort(opts); return; }
+  openHome(opts);
+}
+function paintResume(){
+  const box = $("#resume");
+  const started = STATE.i > 0 || Object.keys(STATE.progress).length > 0;
+  box.hidden = !started;
+  if(started) $("#resume-at").textContent = "screen " + (STATE.i + 1) + " of " + SCREENS.length;
+}
+
+/* ============================================================
+   LIGHT / DARK
+   Follows the device until the reader chooses; the choice is then
+   remembered, and can be handed back to the device by cycling to it.
+   ============================================================ */
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg>';
+const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+let chosen = null;   // null = follow the device
+(function restoreTheme(){
+  const t = load().theme;
+  if(t === "dark" || t === "light") chosen = t;
+})();
+
+function isDark(){ return chosen ? chosen === "dark" : !!(media && media.matches); }
+function paintToggle(){
+  const dark = isDark();
+  $("#theme-icon").innerHTML = dark ? SUN : MOON;
+  $("#theme-label").textContent = dark ? "Light" : "Dark";
+  $("#theme").setAttribute("aria-label", dark ? "Switch to the light theme" : "Switch to the dark theme");
+}
+function applyTheme(){
+  if(chosen) document.documentElement.setAttribute("data-theme", chosen);
+  else document.documentElement.removeAttribute("data-theme");
+  paintToggle();
+}
+$("#theme").addEventListener("click", () => {
+  chosen = isDark() ? "light" : "dark";
+  save({theme:chosen});
+  applyTheme();
+  say(chosen === "dark" ? "Dark theme on." : "Light theme on.");
+});
+if(media && media.addEventListener) media.addEventListener("change", () => { if(!chosen) paintToggle(); });
+applyTheme();
+
+/* ============================================================
+   WIRING
+   ============================================================ */
+document.querySelectorAll("[data-go]").forEach(b => {
+  b.addEventListener("click", () => {
+    const to = b.dataset.go;
+    if(to === "short") openShort();
+    else if(to === "walk") openGuide(0);
+    else if(to === "walk-here") openGuide();
+    else openHome();
+  });
+});
+$("#home-btn").addEventListener("click", () => openHome());
+$("#restart").addEventListener("click", restart);
+$("#resume-btn").addEventListener("click", () => openGuide());
+$("#clear-btn").addEventListener("click", () => {
+  STATE.i = 0; STATE.progress = {};
+  forget();
+  if(chosen) save({theme:chosen});
+  paintResume();
+  say("Cleared.");
+});
+
+/* arrow keys move through the walkthrough, unless something is focused
+   that wants them for itself */
+document.addEventListener("keydown", e => {
+  if(VIEW !== "guide") return;
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target;
+  if(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if(e.key === "ArrowRight"){ const n = $("#next"); if(n && !n.disabled) n.click(); }
+  else if(e.key === "ArrowLeft"){ const b = $("#back"); if(b && !b.disabled) b.click(); }
+});
+
+window.addEventListener("hashchange", () => { if(!hashLock) route({silent:true}); });
+
+buildFooter();
+route({silent:true, focus:false});
+
+</script>
+</body>
+</html>
